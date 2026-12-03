@@ -263,16 +263,6 @@ h2 em{font-style:italic;color:var(--accent)}
     </div>
 
     <div class="grid">
-      <article class="proj wide vice-project" id="vice-observatory">
-        <div class="proj-top"><p class="kicker">Data engineering · Interactive research</p><span class="go live"><span class="dot" aria-hidden="true"></span>Live · daily publication</span></div>
-        <h3>Vice Observatory</h3>
-        <p>A GTA VI attention observatory that turns public Wikipedia pageviews into source-linked event investigations. Open a trailer or announcement to inspect the surrounding chart, complete before/after windows and evidence. Historical comparisons cover 19 releases; both prediction baselines use only preceding observations.</p>
-        <a class="vice-preview" href="https://vice-observatory-anoop.poeticskink11.chatgpt.site/?event=gta-vi-launch-trailer#investigation" target="_blank" rel="noopener" aria-label="Open Vice Observatory’s launch-trailer investigation"><img src="./assets/vice-observatory.jpg" width="1440" height="1000" loading="lazy" alt="Vice Observatory event investigation with daily article pageviews, seven-day before and after means, and source evidence."></a>
-        <div class="pills"><span class="pill"><b>20</b> article series</span><span class="pill"><b>855</b> retrospective prediction targets</span><span class="pill">Checksummed daily snapshots</span><span class="pill">No paid APIs</span></div>
-        <p class="stackline">Python · JavaScript · GitHub Actions / Pages · AI-assisted implementation with Codex</p>
-        <div class="links"><a class="btn primary sm" href="https://vice-observatory-anoop.poeticskink11.chatgpt.site/?event=gta-vi-launch-trailer#investigation" target="_blank" rel="noopener">Investigate an event ↗</a><a class="btn line-btn sm" href="./projects/vice-observatory.html">Case study &amp; architecture</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/vice-observatory" target="_blank" rel="noopener">Code</a></div>
-      </article>
-
       <article class="proj wide">
         <div class="proj-top"><p class="kicker">Forecasting · Public health data</p><span class="go live"><span class="dot" aria-hidden="true"></span>Live · updated nightly</span></div>
         <h3>DrugSupply Watch</h3>
@@ -291,6 +281,87 @@ h2 em{font-style:italic;color:var(--accent)}
         <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/nyc-restrooms/" target="_blank" rel="noopener">Open the map ↗</a><a class="btn line-btn sm" href="https://anoopibrampur.github.io/nyc-restrooms/worker/" target="_blank" rel="noopener">Delivery-worker page ↗</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/nyc-restrooms" target="_blank" rel="noopener">Code</a></div>
       </article>
 
+      <article class="proj wide vice-project" id="vice-observatory">
+        <div class="proj-top"><p class="kicker">Data engineering · Interactive research</p><span class="go live"><span class="dot" aria-hidden="true"></span>Live · daily publication</span></div>
+        <h3>Vice Observatory</h3>
+        <p>A GTA VI attention observatory that turns public Wikipedia pageviews into source-linked event investigations. Open a trailer or announcement to inspect the surrounding chart, complete before/after windows and evidence. Historical comparisons cover 19 releases; both prediction baselines use only preceding observations.</p>
+        <a class="vice-preview" href="https://vice-observatory-anoop.poeticskink11.chatgpt.site/?event=gta-vi-launch-trailer#investigation" target="_blank" rel="noopener" aria-label="Open Vice Observatory’s launch-trailer investigation"><img src="./assets/vice-observatory.jpg" width="1440" height="1000" loading="lazy" alt="Vice Observatory event investigation with daily article pageviews, seven-day before and after means, and source evidence."></a>
+        <div class="pills"><span class="pill"><b>20</b> article series</span><span class="pill"><b>855</b> retrospective prediction targets</span><span class="pill">Checksummed daily snapshots</span><span class="pill">No paid APIs</span></div>
+        <p class="stackline">Python · JavaScript · GitHub Actions / Pages · AI-assisted implementation with Codex</p>
+        <div class="links"><a class="btn primary sm" href="https://vice-observatory-anoop.poeticskink11.chatgpt.site/?event=gta-vi-launch-trailer#investigation" target="_blank" rel="noopener">Investigate an event ↗</a><a class="btn line-btn sm" href="./projects/vice-observatory.html">Case study &amp; architecture</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/vice-observatory" target="_blank" rel="noopener">Code</a></div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-top"><p class="kicker">Open source · Forecasting</p><span class="go live"><span class="dot" aria-hidden="true"></span>Live</span></div>
+        <h3>Internet Bus Factor</h3>
+        <p>How many people keep the most-used open-source packages alive? I read the git history of about 9,000 repos behind the top PyPI and npm packages and forecast which projects go quiet, under test rules committed before seeing any result. No maintainer names are published.</p>
+        <div class="pills"><span class="pill">Forecast ROC-AUC <b>0.87</b> vs <b>0.82</b> for the best simple rule</span><span class="pill"><b>4</b> pre-registered tests (3 passed, 1 didn't)</span></div>
+        <p class="stackline">Python · LightGBM · survival analysis · GitHub Actions · solo project</p>
+        <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/bus-factor/" target="_blank" rel="noopener">Open the site ↗</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/bus-factor/blob/main/docs/case_study.md" target="_blank" rel="noopener">Case study</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/bus-factor" target="_blank" rel="noopener">Code</a></div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-top"><p class="kicker">Operations research · ML</p></div>
+        <h3>robust-crew</h3>
+        <p>Airline crew schedules that hold up when flights run late. A model predicts which crew connections will break, an OR-Tools set-partitioning optimizer plans around that risk, and every plan is judged by re-flying real days of American Airlines operations at Charlotte with their actual delays.</p>
+        <div class="pills"><span class="pill"><b>−47%</b> crew-caused delay for <b>+3.9</b> crews/day, 62 summer test days</span><span class="pill">Real flights &amp; delays, synthetic crews</span></div>
+        <p class="stackline">Python · LightGBM · OR-Tools · DuckDB · Streamlit</p>
+        <div class="links"><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/robust-crew" target="_blank" rel="noopener">Code &amp; results</a></div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-top"><p class="kicker">Document extraction</p><span class="go live"><span class="dot" aria-hidden="true"></span>Live</span></div>
+        <h3>permit-pipeline</h3>
+        <p>Turns Virginia data-center air permits into source-linked, point-in-time records of every generator, checked against each permit's own counts and linked to the company behind the site.</p>
+        <div class="pills"><span class="pill"><b>5,370</b> generators, <b>11.8 GW</b></span><span class="pill"><b>100%</b> of found rows correct, 3rd held-out round</span></div>
+        <p class="stackline">Python · LLM extraction · entity resolution</p>
+        <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/permit-pipeline/" target="_blank" rel="noopener">Browse every generator ↗</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/permit-pipeline" target="_blank" rel="noopener">Code</a></div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-top"><p class="kicker">ML · Trend detection</p><span class="go live"><span class="dot" aria-hidden="true"></span>Live</span></div>
+        <h3>Trend Catcher</h3>
+        <p>Scores rising topics across TikTok, YouTube, Google Trends and Wikipedia early enough for creators to act, then writes brand-safety checks and video briefs with a local LLM.</p>
+        <div class="pills"><span class="pill"><b>75.6%</b> vs <b>54.4%</b> baseline, top-20 precision</span><span class="pill">Won <b>40 of 41</b> backtest days</span></div>
+        <p class="stackline">Python · logistic regression · embeddings · Ollama · FastAPI</p>
+        <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/trendcatcher/" target="_blank" rel="noopener">Open live demo ↗</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/trendcatcher" target="_blank" rel="noopener">Code</a></div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-top"><p class="kicker">Multi-agent · Hackathon</p><span class="go live"><span class="dot" aria-hidden="true"></span>Live</span></div>
+        <h3>Fish Market</h3>
+        <p>An agentic marketplace for PC parts. Seller agents compete in sealed-bid rounds, every listing is screened for prompt injection, parts are checked for fit and recalls, and large purchases need a voice approval.</p>
+        <div class="pills"><span class="pill"><b>39/39</b> builds fit-checked correctly</span><span class="pill"><b>13/20</b> held-out attacks blocked</span><span class="pill"><b>10/10</b> voice-approval attacks denied</span></div>
+        <p class="stackline">Fetch.ai uAgents · Next.js · SpacetimeDB · Stripe test mode · team of 4</p>
+        <div class="links"><a class="btn primary sm" href="https://fishmarket.dev" target="_blank" rel="noopener">Open live site ↗</a><a class="btn line-btn sm" href="https://github.com/vs-githjk/fish-market-nothing-fishy" target="_blank" rel="noopener">Code</a></div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-top"><p class="kicker">Retrieval · Evaluation</p><span class="go live"><span class="dot" aria-hidden="true"></span>Live</span></div>
+        <h3>secrag</h3>
+        <p>Question answering over SEC 10-K filings with inline citations and a labeled evaluation harness. The live demo runs the retrieval in your browser over 3,340 passages.</p>
+        <div class="pills"><span class="pill"><b>91%</b> right section in top 5</span><span class="pill"><b>82%</b> answers faithful</span></div>
+        <p class="stackline">ChromaDB · Gemini · FastAPI</p>
+        <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/secrag/" target="_blank" rel="noopener">Try the search ↗</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/secrag" target="_blank" rel="noopener">Code</a></div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-top"><p class="kicker">Computer vision · Assistive</p><span class="go live"><span class="dot" aria-hidden="true"></span>Live demo</span></div>
+        <h3>GazeShift</h3>
+        <p>Lets someone with vision loss mark a blind region by tracing it, then shows a live copy of what's hidden there where they can see it. Started as an iOS hackathon build (I wrote the Metal compositor); I've since ported it to the browser so it runs on any laptop webcam or iPhone Safari.</p>
+        <p class="stackline">Swift · Metal · Vision · JavaScript web port · hackathon team, solo continuation</p>
+        <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/gazeshift/" target="_blank" rel="noopener">Try the web demo ↗</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/gazeshift" target="_blank" rel="noopener">Code</a></div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-top"><p class="kicker">Web app · Spaced repetition</p><span class="go live"><span class="dot" aria-hidden="true"></span>Live</span></div>
+        <h3>LineDrill</h3>
+        <p>A free chess opening trainer. Build a repertoire, then drill it by playing the moves, with FSRS spaced repetition deciding when each line comes back. Six training modes, 30 ready-made repertoires, a coverage score against real Lichess games, and a built-in engine with post-game review. No account, no server.</p>
+        <div class="pills"><span class="pill"><b>30</b> repertoires</span><span class="pill">Engine written from scratch, runs in a Web Worker</span></div>
+        <p class="stackline">TypeScript · Vite · chess.js · ts-fsrs · Vitest</p>
+        <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/linedrill/" target="_blank" rel="noopener">Start training ↗</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/linedrill" target="_blank" rel="noopener">Code</a></div>
+      </article>
+
       <article class="proj wide">
         <div class="proj-top"><p class="kicker">Capstone · Optimization + ML</p><span class="go live"><span class="dot" aria-hidden="true"></span>Live</span></div>
         <h3>StudyMatch</h3>
@@ -304,77 +375,6 @@ h2 em{font-style:italic;color:var(--accent)}
         <p class="stackline">Python · scikit-learn · OR-Tools · FastAPI · team project</p>
         <div class="links"><a class="btn primary sm" href="https://studymatch-8qih.onrender.com" target="_blank" rel="noopener">Open live app ↗</a><a class="btn line-btn sm" href="https://github.com/WoosungLim01/StudyMatch" target="_blank" rel="noopener">Code</a><span class="hint">Free hosting: may take ~30s to wake up</span></div>
       </article>
-
-      <article class="proj">
-        <div class="proj-top"><p class="kicker">Open source · Forecasting</p><span class="go live"><span class="dot" aria-hidden="true"></span>Live</span></div>
-        <h3>Internet Bus Factor</h3>
-        <p>How many people keep the most-used open-source packages alive? I read the git history of about 9,000 repos behind the top PyPI and npm packages and forecast which projects go quiet, under test rules committed before seeing any result. No maintainer names are published.</p>
-        <div class="pills"><span class="pill">Forecast ROC-AUC <b>0.87</b> vs <b>0.82</b> for the best simple rule</span><span class="pill"><b>4</b> pre-registered tests (3 passed, 1 didn't)</span></div>
-        <p class="stackline">Python · LightGBM · survival analysis · GitHub Actions · solo project</p>
-        <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/bus-factor/" target="_blank" rel="noopener">Open the site ↗</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/bus-factor/blob/main/docs/case_study.md" target="_blank" rel="noopener">Case study</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/bus-factor" target="_blank" rel="noopener">Code</a></div>
-      </article>
-
-      <article class="proj">
-        <div class="proj-top"><p class="kicker">Multi-agent · Hackathon</p><span class="go live"><span class="dot" aria-hidden="true"></span>Live</span></div>
-        <h3>Fish Market</h3>
-        <p>An agentic marketplace for PC parts. Seller agents compete in sealed-bid rounds, every listing is screened for prompt injection, parts are checked for fit and recalls, and large purchases need a voice approval.</p>
-        <div class="pills"><span class="pill"><b>39/39</b> builds fit-checked correctly</span><span class="pill"><b>13/20</b> held-out attacks blocked</span><span class="pill"><b>10/10</b> voice-approval attacks denied</span></div>
-        <p class="stackline">Fetch.ai uAgents · Next.js · SpacetimeDB · Stripe test mode · team of 4</p>
-        <div class="links"><a class="btn primary sm" href="https://fishmarket.dev" target="_blank" rel="noopener">Open live site ↗</a><a class="btn line-btn sm" href="https://github.com/vs-githjk/fish-market-nothing-fishy" target="_blank" rel="noopener">Code</a></div>
-      </article>
-
-      <article class="proj">
-        <div class="proj-top"><p class="kicker">ML · Trend detection</p><span class="go live"><span class="dot" aria-hidden="true"></span>Live</span></div>
-        <h3>Trend Catcher</h3>
-        <p>Scores rising topics across TikTok, YouTube, Google Trends and Wikipedia early enough for creators to act, then writes brand-safety checks and video briefs with a local LLM.</p>
-        <div class="pills"><span class="pill"><b>75.6%</b> vs <b>54.4%</b> baseline, top-20 precision</span><span class="pill">Won <b>40 of 41</b> backtest days</span></div>
-        <p class="stackline">Python · logistic regression · embeddings · Ollama · FastAPI</p>
-        <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/trendcatcher/" target="_blank" rel="noopener">Open live demo ↗</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/trendcatcher" target="_blank" rel="noopener">Code</a></div>
-      </article>
-
-      <article class="proj">
-        <div class="proj-top"><p class="kicker">Operations research · ML</p></div>
-        <h3>robust-crew</h3>
-        <p>Airline crew schedules that hold up when flights run late. A model predicts which crew connections will break, an OR-Tools set-partitioning optimizer plans around that risk, and every plan is judged by re-flying real days of American Airlines operations at Charlotte with their actual delays.</p>
-        <div class="pills"><span class="pill"><b>−47%</b> crew-caused delay for <b>+3.9</b> crews/day, 62 summer test days</span><span class="pill">Real flights &amp; delays, synthetic crews</span></div>
-        <p class="stackline">Python · LightGBM · OR-Tools · DuckDB · Streamlit</p>
-        <div class="links"><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/robust-crew" target="_blank" rel="noopener">Code &amp; results</a></div>
-      </article>
-
-      <article class="proj">
-        <div class="proj-top"><p class="kicker">Web app · Spaced repetition</p><span class="go live"><span class="dot" aria-hidden="true"></span>Live</span></div>
-        <h3>LineDrill</h3>
-        <p>A free chess opening trainer. Build a repertoire, then drill it by playing the moves, with FSRS spaced repetition deciding when each line comes back. Six training modes, 30 ready-made repertoires, a coverage score against real Lichess games, and a built-in engine with post-game review. No account, no server.</p>
-        <div class="pills"><span class="pill"><b>30</b> repertoires</span><span class="pill">Engine written from scratch, runs in a Web Worker</span></div>
-        <p class="stackline">TypeScript · Vite · chess.js · ts-fsrs · Vitest</p>
-        <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/linedrill/" target="_blank" rel="noopener">Start training ↗</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/linedrill" target="_blank" rel="noopener">Code</a></div>
-      </article>
-
-      <article class="proj">
-        <div class="proj-top"><p class="kicker">Computer vision · Assistive</p><span class="go live"><span class="dot" aria-hidden="true"></span>Live demo</span></div>
-        <h3>GazeShift</h3>
-        <p>Lets someone with vision loss mark a blind region by tracing it, then shows a live copy of what's hidden there where they can see it. Started as an iOS hackathon build (I wrote the Metal compositor); I've since ported it to the browser so it runs on any laptop webcam or iPhone Safari.</p>
-        <p class="stackline">Swift · Metal · Vision · JavaScript web port · hackathon team, solo continuation</p>
-        <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/gazeshift/" target="_blank" rel="noopener">Try the web demo ↗</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/gazeshift" target="_blank" rel="noopener">Code</a></div>
-      </article>
-
-      <article class="proj">
-        <div class="proj-top"><p class="kicker">Document extraction</p><span class="go live"><span class="dot" aria-hidden="true"></span>Live</span></div>
-        <h3>permit-pipeline</h3>
-        <p>Turns Virginia data-center air permits into source-linked, point-in-time records of every generator, checked against each permit's own counts and linked to the company behind the site.</p>
-        <div class="pills"><span class="pill"><b>5,370</b> generators, <b>11.8 GW</b></span><span class="pill"><b>100%</b> of found rows correct, 3rd held-out round</span></div>
-        <p class="stackline">Python · LLM extraction · entity resolution</p>
-        <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/permit-pipeline/" target="_blank" rel="noopener">Browse every generator ↗</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/permit-pipeline" target="_blank" rel="noopener">Code</a></div>
-      </article>
-
-      <article class="proj">
-        <div class="proj-top"><p class="kicker">Retrieval · Evaluation</p><span class="go live"><span class="dot" aria-hidden="true"></span>Live</span></div>
-        <h3>secrag</h3>
-        <p>Question answering over SEC 10-K filings with inline citations and a labeled evaluation harness. The live demo runs the retrieval in your browser over 3,340 passages.</p>
-        <div class="pills"><span class="pill"><b>91%</b> right section in top 5</span><span class="pill"><b>82%</b> answers faithful</span></div>
-        <p class="stackline">ChromaDB · Gemini · FastAPI</p>
-        <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/secrag/" target="_blank" rel="noopener">Try the search ↗</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/secrag" target="_blank" rel="noopener">Code</a></div>
-      </article>
     </div>
 
     <div class="more">
@@ -382,17 +382,17 @@ h2 em{font-style:italic;color:var(--accent)}
       <ul class="rows">
         <li><a class="row" href="https://github.com/AnoopIbrampur/transit-pulse" target="_blank" rel="noopener"><span class="row-name">transit-pulse</span><span class="row-desc">ELT for NYC subway performance: BigQuery, dbt, Great Expectations, Airflow and a map dashboard.</span><span class="row-tag">Data eng</span></a></li>
         <li><a class="row" href="https://github.com/AnoopIbrampur/framelint" target="_blank" rel="noopener"><span class="row-name">framelint</span><span class="row-desc">Data-quality profiler that doubles as a CI gate: fails the build when nulls, duplicates or schema drift cross your thresholds.</span><span class="row-tag">PyPI</span></a></li>
-        <li><a class="row" href="https://github.com/AnoopIbrampur/rnaseq-agent" target="_blank" rel="noopener"><span class="row-name">rnaseq-agent</span><span class="row-desc">Local-LLM agent that reads RNA-seq data only through real tools, with provenance for every claim.</span><span class="row-tag">Agents</span></a></li>
-        <li><a class="row" href="https://github.com/AnoopIbrampur/nsefactor" target="_blank" rel="noopener"><span class="row-name">nsefactor</span><span class="row-desc">Volatility forecasting for Indian equities on point-in-time data, reporting what didn't work.</span><span class="row-tag">Forecasting</span></a></li>
         <li><a class="row" href="https://anoopibrampur.github.io/covercast/" target="_blank" rel="noopener"><span class="row-name">covercast</span><span class="row-desc">Restaurant demand forecasting scored on labor cost instead of accuracy alone.</span><span class="row-tag">Live demo</span></a></li>
+        <li><a class="row" href="https://github.com/AnoopIbrampur/nsefactor" target="_blank" rel="noopener"><span class="row-name">nsefactor</span><span class="row-desc">Volatility forecasting for Indian equities on point-in-time data, reporting what didn't work.</span><span class="row-tag">Forecasting</span></a></li>
+        <li><a class="row" href="https://github.com/AnoopIbrampur/cryptolstm" target="_blank" rel="noopener"><span class="row-name">cryptolstm</span><span class="row-desc">LSTM that beats ARIMA and EWMA on 24-hour crypto volatility, with a leak-free evaluation.</span><span class="row-tag">Deep learning</span></a></li>
+        <li><a class="row" href="https://github.com/AnoopIbrampur/music-war" target="_blank" rel="noopener"><span class="row-name">music-war</span><span class="row-desc">Wins Above Replacement for musicians: sparse ridge regression on 80k Spotify tracks.</span><span class="row-tag">Applied stats</span></a></li>
+        <li><a class="row" href="https://github.com/AnoopIbrampur/rnaseq-agent" target="_blank" rel="noopener"><span class="row-name">rnaseq-agent</span><span class="row-desc">Local-LLM agent that reads RNA-seq data only through real tools, with provenance for every claim.</span><span class="row-tag">Agents</span></a></li>
         <li><a class="row" href="https://github.com/AnoopIbrampur/scoutagent" target="_blank" rel="noopener"><span class="row-name">scoutagent</span><span class="row-desc">Search tool for overlooked NCAA basketball players, with fact-checked scouting reports.</span><span class="row-tag">Sports</span></a></li>
         <li><div class="row"><span class="row-name">Basketball RAG</span><span class="row-desc">Stats-plus-text retrieval over box scores and recaps that cites every row and abstains when unsure. NBA AI take-home.</span><span class="row-tag">Private</span></div></li>
         <li><div class="row"><span class="row-name">Shot make probability</span><span class="row-desc">Shot-level model estimating the chance each attempt goes in, with a written report. NBA analyst take-home.</span><span class="row-tag">Private</span></div></li>
-        <li><a class="row" href="https://github.com/AnoopIbrampur/music-war" target="_blank" rel="noopener"><span class="row-name">music-war</span><span class="row-desc">Wins Above Replacement for musicians: sparse ridge regression on 80k Spotify tracks.</span><span class="row-tag">Applied stats</span></a></li>
         <li><a class="row" href="https://anoopibrampur.github.io/hearsay/" target="_blank" rel="noopener"><span class="row-name">hearsay</span><span class="row-desc">Browser-native meeting notes with live transcription and speaker detection, in one HTML file.</span><span class="row-tag">Live demo</span></a></li>
-        <li><a class="row" href="https://github.com/AnoopIbrampur/cryptolstm" target="_blank" rel="noopener"><span class="row-name">cryptolstm</span><span class="row-desc">LSTM that beats ARIMA and EWMA on 24-hour crypto volatility, with a leak-free evaluation.</span><span class="row-tag">Deep learning</span></a></li>
-        <li><a class="row" href="https://github.com/AnoopIbrampur/sports-business-intelligence" target="_blank" rel="noopener"><span class="row-name">sports-business-intelligence</span><span class="row-desc">Ticketing, fan segmentation and attendance forecasting for a pro soccer club.</span><span class="row-tag">BI</span></a></li>
         <li><a class="row" href="https://github.com/AnoopIbrampur/youtube-analytics" target="_blank" rel="noopener"><span class="row-name">youtube-analytics</span><span class="row-desc">ETL over 50K+ videos into a 12-dimension model with publishing recommendations.</span><span class="row-tag">Data eng</span></a></li>
+        <li><a class="row" href="https://github.com/AnoopIbrampur/sports-business-intelligence" target="_blank" rel="noopener"><span class="row-name">sports-business-intelligence</span><span class="row-desc">Ticketing, fan segmentation and attendance forecasting for a pro soccer club.</span><span class="row-tag">BI</span></a></li>
       </ul>
     </div>
   </section>
