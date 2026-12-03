@@ -281,14 +281,27 @@ h2 em{font-style:italic;color:var(--accent)}
         <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/nyc-restrooms/" target="_blank" rel="noopener">Open the map ↗</a><a class="btn line-btn sm" href="https://anoopibrampur.github.io/nyc-restrooms/worker/" target="_blank" rel="noopener">Delivery-worker page ↗</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/nyc-restrooms" target="_blank" rel="noopener">Code</a></div>
       </article>
 
-      <article class="proj wide vice-project" id="vice-observatory">
-        <div class="proj-top"><p class="kicker">Data engineering · Interactive research</p><span class="go live"><span class="dot" aria-hidden="true"></span>Live · daily publication</span></div>
-        <h3>Vice Observatory</h3>
-        <p>A GTA VI attention observatory that turns public Wikipedia pageviews into source-linked event investigations. Open a trailer or announcement to inspect the surrounding chart, complete before/after windows and evidence. Historical comparisons cover 19 releases; both prediction baselines use only preceding observations.</p>
-        <a class="vice-preview" href="https://vice-observatory-anoop.poeticskink11.chatgpt.site/?event=gta-vi-launch-trailer#investigation" target="_blank" rel="noopener" aria-label="Open Vice Observatory’s launch-trailer investigation"><img src="./assets/vice-observatory.jpg" width="1440" height="1000" loading="lazy" alt="Vice Observatory event investigation with daily article pageviews, seven-day before and after means, and source evidence."></a>
-        <div class="pills"><span class="pill"><b>20</b> article series</span><span class="pill"><b>855</b> retrospective prediction targets</span><span class="pill">Checksummed daily snapshots</span><span class="pill">No paid APIs</span></div>
-        <p class="stackline">Python · JavaScript · GitHub Actions / Pages · AI-assisted implementation with Codex</p>
-        <div class="links"><a class="btn primary sm" href="https://vice-observatory-anoop.poeticskink11.chatgpt.site/?event=gta-vi-launch-trailer#investigation" target="_blank" rel="noopener">Investigate an event ↗</a><a class="btn line-btn sm" href="./projects/vice-observatory.html">Case study &amp; architecture</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/vice-observatory" target="_blank" rel="noopener">Code</a></div>
+      <article class="proj wide">
+        <div class="proj-top"><p class="kicker">Multi-agent · Hackathon</p><span class="go live"><span class="dot" aria-hidden="true"></span>Live</span></div>
+        <h3>Fish Market</h3>
+        <p>An agentic marketplace for PC parts. Seller agents compete in sealed-bid rounds, every listing is screened for prompt injection, parts are checked for fit and recalls, and large purchases need a voice approval.</p>
+        <div class="pills"><span class="pill"><b>39/39</b> builds fit-checked correctly</span><span class="pill"><b>13/20</b> held-out attacks blocked</span><span class="pill"><b>10/10</b> voice-approval attacks denied</span></div>
+        <p class="stackline">Fetch.ai uAgents · Next.js · SpacetimeDB · Stripe test mode · team of 4</p>
+        <div class="links"><a class="btn primary sm" href="https://fishmarket.dev" target="_blank" rel="noopener">Open live site ↗</a><a class="btn line-btn sm" href="https://github.com/vs-githjk/fish-market-nothing-fishy" target="_blank" rel="noopener">Code</a></div>
+      </article>
+
+      <article class="proj wide">
+        <div class="proj-top"><p class="kicker">Capstone · Optimization + ML</p><span class="go live"><span class="dot" aria-hidden="true"></span>Live</span></div>
+        <h3>StudyMatch</h3>
+        <p>Places Penn State students into study groups of 4–5 from a short survey. A Gaussian mixture model finds study-style archetypes, then an integer program solved with OR-Tools CP-SAT assigns every student so that compatibility inside each group is as high as possible.</p>
+        <ol class="flow" aria-label="StudyMatch pipeline">
+          <li><span class="kicker">Step 1</span><b>Survey</b><span>6-point Likert items with a consistency check</span></li>
+          <li><span class="kicker">Step 2</span><b>Cluster</b><span>GMM, number of archetypes chosen by BIC</span></li>
+          <li><span class="kicker">Step 3</span><b>Match</b><span>CP-SAT integer program, groups of 4–5</span></li>
+          <li><span class="kicker">Step 4</span><b>Serve</b><span>FastAPI backend, vanilla JS frontend</span></li>
+        </ol>
+        <p class="stackline">Python · scikit-learn · OR-Tools · FastAPI · team project</p>
+        <div class="links"><a class="btn primary sm" href="https://studymatch-8qih.onrender.com" target="_blank" rel="noopener">Open live app ↗</a><a class="btn line-btn sm" href="https://github.com/WoosungLim01/StudyMatch" target="_blank" rel="noopener">Code</a><span class="hint">Free hosting: may take ~30s to wake up</span></div>
       </article>
 
       <article class="proj">
@@ -310,12 +323,11 @@ h2 em{font-style:italic;color:var(--accent)}
       </article>
 
       <article class="proj">
-        <div class="proj-top"><p class="kicker">Document extraction</p><span class="go live"><span class="dot" aria-hidden="true"></span>Live</span></div>
-        <h3>permit-pipeline</h3>
-        <p>Turns Virginia data-center air permits into source-linked, point-in-time records of every generator, checked against each permit's own counts and linked to the company behind the site.</p>
-        <div class="pills"><span class="pill"><b>5,370</b> generators, <b>11.8 GW</b></span><span class="pill"><b>100%</b> of found rows correct, 3rd held-out round</span></div>
-        <p class="stackline">Python · LLM extraction · entity resolution</p>
-        <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/permit-pipeline/" target="_blank" rel="noopener">Browse every generator ↗</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/permit-pipeline" target="_blank" rel="noopener">Code</a></div>
+        <div class="proj-top"><p class="kicker">Computer vision · Assistive</p><span class="go live"><span class="dot" aria-hidden="true"></span>Live demo</span></div>
+        <h3>GazeShift</h3>
+        <p>Lets someone with vision loss mark a blind region by tracing it, then shows a live copy of what's hidden there where they can see it. Started as an iOS hackathon build (I wrote the Metal compositor); I've since ported it to the browser so it runs on any laptop webcam or iPhone Safari.</p>
+        <p class="stackline">Swift · Metal · Vision · JavaScript web port · hackathon team, solo continuation</p>
+        <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/gazeshift/" target="_blank" rel="noopener">Try the web demo ↗</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/gazeshift" target="_blank" rel="noopener">Code</a></div>
       </article>
 
       <article class="proj">
@@ -327,13 +339,14 @@ h2 em{font-style:italic;color:var(--accent)}
         <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/trendcatcher/" target="_blank" rel="noopener">Open live demo ↗</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/trendcatcher" target="_blank" rel="noopener">Code</a></div>
       </article>
 
-      <article class="proj">
-        <div class="proj-top"><p class="kicker">Multi-agent · Hackathon</p><span class="go live"><span class="dot" aria-hidden="true"></span>Live</span></div>
-        <h3>Fish Market</h3>
-        <p>An agentic marketplace for PC parts. Seller agents compete in sealed-bid rounds, every listing is screened for prompt injection, parts are checked for fit and recalls, and large purchases need a voice approval.</p>
-        <div class="pills"><span class="pill"><b>39/39</b> builds fit-checked correctly</span><span class="pill"><b>13/20</b> held-out attacks blocked</span><span class="pill"><b>10/10</b> voice-approval attacks denied</span></div>
-        <p class="stackline">Fetch.ai uAgents · Next.js · SpacetimeDB · Stripe test mode · team of 4</p>
-        <div class="links"><a class="btn primary sm" href="https://fishmarket.dev" target="_blank" rel="noopener">Open live site ↗</a><a class="btn line-btn sm" href="https://github.com/vs-githjk/fish-market-nothing-fishy" target="_blank" rel="noopener">Code</a></div>
+      <article class="proj vice-project" id="vice-observatory">
+        <div class="proj-top"><p class="kicker">Data engineering · Interactive research</p><span class="go live"><span class="dot" aria-hidden="true"></span>Live · daily publication</span></div>
+        <h3>Vice Observatory</h3>
+        <p>A GTA VI attention observatory that turns public Wikipedia pageviews into source-linked event investigations. Open a trailer or announcement to inspect the surrounding chart, complete before/after windows and evidence. Historical comparisons cover 19 releases; both prediction baselines use only preceding observations.</p>
+        <a class="vice-preview" href="https://vice-observatory-anoop.poeticskink11.chatgpt.site/?event=gta-vi-launch-trailer#investigation" target="_blank" rel="noopener" aria-label="Open Vice Observatory’s launch-trailer investigation"><img src="./assets/vice-observatory.jpg" width="1440" height="1000" loading="lazy" alt="Vice Observatory event investigation with daily article pageviews, seven-day before and after means, and source evidence."></a>
+        <div class="pills"><span class="pill"><b>20</b> article series</span><span class="pill"><b>855</b> retrospective prediction targets</span><span class="pill">Checksummed daily snapshots</span><span class="pill">No paid APIs</span></div>
+        <p class="stackline">Python · JavaScript · GitHub Actions / Pages · AI-assisted implementation with Codex</p>
+        <div class="links"><a class="btn primary sm" href="https://vice-observatory-anoop.poeticskink11.chatgpt.site/?event=gta-vi-launch-trailer#investigation" target="_blank" rel="noopener">Investigate an event ↗</a><a class="btn line-btn sm" href="./projects/vice-observatory.html">Case study &amp; architecture</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/vice-observatory" target="_blank" rel="noopener">Code</a></div>
       </article>
 
       <article class="proj">
@@ -346,11 +359,12 @@ h2 em{font-style:italic;color:var(--accent)}
       </article>
 
       <article class="proj">
-        <div class="proj-top"><p class="kicker">Computer vision · Assistive</p><span class="go live"><span class="dot" aria-hidden="true"></span>Live demo</span></div>
-        <h3>GazeShift</h3>
-        <p>Lets someone with vision loss mark a blind region by tracing it, then shows a live copy of what's hidden there where they can see it. Started as an iOS hackathon build (I wrote the Metal compositor); I've since ported it to the browser so it runs on any laptop webcam or iPhone Safari.</p>
-        <p class="stackline">Swift · Metal · Vision · JavaScript web port · hackathon team, solo continuation</p>
-        <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/gazeshift/" target="_blank" rel="noopener">Try the web demo ↗</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/gazeshift" target="_blank" rel="noopener">Code</a></div>
+        <div class="proj-top"><p class="kicker">Document extraction</p><span class="go live"><span class="dot" aria-hidden="true"></span>Live</span></div>
+        <h3>permit-pipeline</h3>
+        <p>Turns Virginia data-center air permits into source-linked, point-in-time records of every generator, checked against each permit's own counts and linked to the company behind the site.</p>
+        <div class="pills"><span class="pill"><b>5,370</b> generators, <b>11.8 GW</b></span><span class="pill"><b>100%</b> of found rows correct, 3rd held-out round</span></div>
+        <p class="stackline">Python · LLM extraction · entity resolution</p>
+        <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/permit-pipeline/" target="_blank" rel="noopener">Browse every generator ↗</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/permit-pipeline" target="_blank" rel="noopener">Code</a></div>
       </article>
 
       <article class="proj">
@@ -360,20 +374,6 @@ h2 em{font-style:italic;color:var(--accent)}
         <div class="pills"><span class="pill"><b>30</b> repertoires</span><span class="pill">Engine written from scratch, runs in a Web Worker</span></div>
         <p class="stackline">TypeScript · Vite · chess.js · ts-fsrs · Vitest</p>
         <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/linedrill/" target="_blank" rel="noopener">Start training ↗</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/linedrill" target="_blank" rel="noopener">Code</a></div>
-      </article>
-
-      <article class="proj wide">
-        <div class="proj-top"><p class="kicker">Capstone · Optimization + ML</p><span class="go live"><span class="dot" aria-hidden="true"></span>Live</span></div>
-        <h3>StudyMatch</h3>
-        <p>Places Penn State students into study groups of 4–5 from a short survey. A Gaussian mixture model finds study-style archetypes, then an integer program solved with OR-Tools CP-SAT assigns every student so that compatibility inside each group is as high as possible.</p>
-        <ol class="flow" aria-label="StudyMatch pipeline">
-          <li><span class="kicker">Step 1</span><b>Survey</b><span>6-point Likert items with a consistency check</span></li>
-          <li><span class="kicker">Step 2</span><b>Cluster</b><span>GMM, number of archetypes chosen by BIC</span></li>
-          <li><span class="kicker">Step 3</span><b>Match</b><span>CP-SAT integer program, groups of 4–5</span></li>
-          <li><span class="kicker">Step 4</span><b>Serve</b><span>FastAPI backend, vanilla JS frontend</span></li>
-        </ol>
-        <p class="stackline">Python · scikit-learn · OR-Tools · FastAPI · team project</p>
-        <div class="links"><a class="btn primary sm" href="https://studymatch-8qih.onrender.com" target="_blank" rel="noopener">Open live app ↗</a><a class="btn line-btn sm" href="https://github.com/WoosungLim01/StudyMatch" target="_blank" rel="noopener">Code</a><span class="hint">Free hosting: may take ~30s to wake up</span></div>
       </article>
     </div>
 
