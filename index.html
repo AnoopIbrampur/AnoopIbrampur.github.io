@@ -283,6 +283,15 @@ h2 em{font-style:italic;color:var(--accent)}
       </article>
 
       <article class="proj wide">
+        <div class="proj-top"><p class="kicker">Geospatial · Open data</p><span class="go live"><span class="dot" aria-hidden="true"></span>Live · refreshed nightly</span></div>
+        <h3>NYC Restroom Deserts</h3>
+        <p>Where in New York can you actually use a bathroom right now? I merged 15 open data sources into 80,656 places with restroom evidence and parsed opening hours, then measured walking time from every subway entrance to the nearest free restroom open at that hour, under a pre-registered analysis. A second page explains NYC delivery workers' new legal right to a restroom at pickup and shows public restrooms open now. The restroom-likelihood model is built but not yet tested, so the site ships the simple baseline.</p>
+        <div class="pills"><span class="pill">At 11 pm, <b>85%</b> of subway entries have no open restroom within a 10-min walk, vs <b>14%</b> at 9 am</span><span class="pill"><b>98%</b> precision on cross-source matching</span><span class="pill">Open data only</span></div>
+        <p class="stackline">Python · OpenStreetMap walking graph · NYC Open Data · GitHub Actions · solo project</p>
+        <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/nyc-restrooms/" target="_blank" rel="noopener">Open the map ↗</a><a class="btn line-btn sm" href="https://anoopibrampur.github.io/nyc-restrooms/worker/" target="_blank" rel="noopener">Delivery-worker page ↗</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/nyc-restrooms" target="_blank" rel="noopener">Code</a></div>
+      </article>
+
+      <article class="proj wide">
         <div class="proj-top"><p class="kicker">Capstone · Optimization + ML</p><span class="go live"><span class="dot" aria-hidden="true"></span>Live</span></div>
         <h3>StudyMatch</h3>
         <p>Places Penn State students into study groups of 4–5 from a short survey. A Gaussian mixture model finds study-style archetypes, then an integer program solved with OR-Tools CP-SAT assigns every student so that compatibility inside each group is as high as possible.</p>
@@ -323,12 +332,31 @@ h2 em{font-style:italic;color:var(--accent)}
         <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/trendcatcher/" target="_blank" rel="noopener">Open live demo ↗</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/trendcatcher" target="_blank" rel="noopener">Code</a></div>
       </article>
 
-      <a class="proj" href="https://github.com/AnoopIbrampur/gazeshift" target="_blank" rel="noopener">
-        <div class="proj-top"><p class="kicker">iOS · Assistive vision</p><span class="go">Repo ↗</span></div>
+      <article class="proj">
+        <div class="proj-top"><p class="kicker">Operations research · ML</p></div>
+        <h3>robust-crew</h3>
+        <p>Airline crew schedules that hold up when flights run late. A model predicts which crew connections will break, an OR-Tools set-partitioning optimizer plans around that risk, and every plan is judged by re-flying real days of American Airlines operations at Charlotte with their actual delays.</p>
+        <div class="pills"><span class="pill"><b>−47%</b> crew-caused delay for <b>+3.9</b> crews/day, 62 summer test days</span><span class="pill">Real flights &amp; delays, synthetic crews</span></div>
+        <p class="stackline">Python · LightGBM · OR-Tools · DuckDB · Streamlit</p>
+        <div class="links"><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/robust-crew" target="_blank" rel="noopener">Code &amp; results</a></div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-top"><p class="kicker">Web app · Spaced repetition</p><span class="go live"><span class="dot" aria-hidden="true"></span>Live</span></div>
+        <h3>LineDrill</h3>
+        <p>A free chess opening trainer. Build a repertoire, then drill it by playing the moves, with FSRS spaced repetition deciding when each line comes back. Six training modes, 30 ready-made repertoires, a coverage score against real Lichess games, and a built-in engine with post-game review. No account, no server.</p>
+        <div class="pills"><span class="pill"><b>30</b> repertoires</span><span class="pill">Engine written from scratch, runs in a Web Worker</span></div>
+        <p class="stackline">TypeScript · Vite · chess.js · ts-fsrs · Vitest</p>
+        <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/linedrill/" target="_blank" rel="noopener">Start training ↗</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/linedrill" target="_blank" rel="noopener">Code</a></div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-top"><p class="kicker">Computer vision · Assistive</p><span class="go live"><span class="dot" aria-hidden="true"></span>Live demo</span></div>
         <h3>GazeShift</h3>
-        <p>Lets someone with vision loss mark a blind region by tracing it in the air, then relocates what's hidden there in real time. I wrote the Metal compositor.</p>
-        <p class="stackline">Swift · Metal · Vision · ARKit · hackathon team</p>
-      </a>
+        <p>Lets someone with vision loss mark a blind region by tracing it, then shows a live copy of what's hidden there where they can see it. Started as an iOS hackathon build (I wrote the Metal compositor); I've since ported it to the browser so it runs on any laptop webcam or iPhone Safari.</p>
+        <p class="stackline">Swift · Metal · Vision · JavaScript web port · hackathon team, solo continuation</p>
+        <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/gazeshift/" target="_blank" rel="noopener">Try the web demo ↗</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/gazeshift" target="_blank" rel="noopener">Code</a></div>
+      </article>
 
       <article class="proj">
         <div class="proj-top"><p class="kicker">Document extraction</p><span class="go live"><span class="dot" aria-hidden="true"></span>Live</span></div>
@@ -353,6 +381,7 @@ h2 em{font-style:italic;color:var(--accent)}
       <p class="kicker">More builds</p>
       <ul class="rows">
         <li><a class="row" href="https://github.com/AnoopIbrampur/transit-pulse" target="_blank" rel="noopener"><span class="row-name">transit-pulse</span><span class="row-desc">ELT for NYC subway performance: BigQuery, dbt, Great Expectations, Airflow and a map dashboard.</span><span class="row-tag">Data eng</span></a></li>
+        <li><a class="row" href="https://github.com/AnoopIbrampur/framelint" target="_blank" rel="noopener"><span class="row-name">framelint</span><span class="row-desc">Data-quality profiler that doubles as a CI gate: fails the build when nulls, duplicates or schema drift cross your thresholds.</span><span class="row-tag">PyPI</span></a></li>
         <li><a class="row" href="https://github.com/AnoopIbrampur/rnaseq-agent" target="_blank" rel="noopener"><span class="row-name">rnaseq-agent</span><span class="row-desc">Local-LLM agent that reads RNA-seq data only through real tools, with provenance for every claim.</span><span class="row-tag">Agents</span></a></li>
         <li><a class="row" href="https://github.com/AnoopIbrampur/nsefactor" target="_blank" rel="noopener"><span class="row-name">nsefactor</span><span class="row-desc">Volatility forecasting for Indian equities on point-in-time data, reporting what didn't work.</span><span class="row-tag">Forecasting</span></a></li>
         <li><a class="row" href="https://anoopibrampur.github.io/covercast/" target="_blank" rel="noopener"><span class="row-name">covercast</span><span class="row-desc">Restaurant demand forecasting scored on labor cost instead of accuracy alone.</span><span class="row-tag">Live demo</span></a></li>
