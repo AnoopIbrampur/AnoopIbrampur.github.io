@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="secrag: question answering over SEC 10-K filings with inline citations and an evaluation harness that scores retrieval and grounding separately. A project by Anoop Ibrampur.">
+  <title>secrag — Anoop Ibrampur</title>
+  <link rel="stylesheet" href="../assets/project.css">
+</head>
+<body>
+<a class="skip" href="#project">Skip to case study</a>
+<nav aria-label="Project navigation"><div class="wrap"><a class="brand" href="../index.html">Anoop Ibrampur</a><a href="../index.html#work">All projects ↗</a></div></nav>
+<main id="project" class="wrap">
+<header class="hero">
+    <p class="kicker">Retrieval / Evaluation / 2026</p>
+    <h1>secrag</h1>
+    <p class="lead">Answers from 10-K filings, with receipts.</p>
+    <p class="intro">A question-answering system over real SEC 10-K filings that cites its sources, and ships with an evaluation harness. Most RAG demos stop at "look, it answers questions." What matters is whether retrieval finds the right passage and whether the answer is grounded in it, so secrag measures both.</p>
+    <div class="links"><a class="btn primary" href="https://anoopibrampur.github.io/secrag/" target="_blank" rel="noopener">Try the search ↗</a><a class="btn" href="https://github.com/AnoopIbrampur/secrag" target="_blank" rel="noopener">Source code</a></div>
+    <p class="credit">Solo project · Retrieval runs locally, no API key · MIT licensed</p>
+  </header>
+
+  <section aria-labelledby="system"><p class="kicker">How it works</p><h2 id="system">Only generation is hosted.</h2>
+    <ol class="architecture" aria-label="Four-stage pipeline">
+      <li><span class="step">01 / Ingest</span><h3>SEC EDGAR</h3><p>10-Ks for Apple, Amazon, JPMorgan, Microsoft, NVIDIA and ExxonMobil from the public API, no key needed.</p></li>
+      <li><span class="step">02 / Chunk</span><h3>Section-aware</h3><p>Each chunk carries the 10-K Item it came from, like Risk Factors or MD&amp;A. That makes citations specific and retrieval scoreable.</p></li>
+      <li><span class="step">03 / Retrieve</span><h3>Local embeddings</h3><p>bge-small embeddings in Chroma. 3,340 passages, searched in the browser in the live demo.</p></li>
+      <li><span class="step">04 / Answer</span><h3>Grounded + cited</h3><p>Gemini answers only from the retrieved text, with inline [n] citations back to the exact filing and section.</p></li>
+    </ol>
+    <div class="operations"><h3>iXBRL-aware extraction</h3><p>Modern 10-Ks interleave prose with machine-readable XBRL tags. A naive HTML strip dumps tag soup into the text. The extractor drops the hidden XBRL context but keeps the inline tags around reported figures, so dollar amounts survive. A unit test covers it.</p></div>
+  </section>
+
+  <section aria-labelledby="results"><p class="kicker">Evaluation</p><h2 id="results">Right section, often the neighbouring chunk.</h2>
+    <p>Each labelled question is tagged with the filing chunk that contains its answer, so retrieval is scored against ground truth, and an LLM judge scores faithfulness and correctness. Latest run, shown in the live demo:</p>
+    <div class="stats"><div><strong>91%</strong><span>Right filing and section in the top 5</span></div><div><strong>46%</strong><span>Exact labelled chunk in the top 5</span></div><div><strong>82%</strong><span>Answers judged faithful to the retrieved text</span></div><div><strong>112 ms</strong><span>Median retrieval latency</span></div></div>
+    <ul class="points">
+      <li><strong>The gap is the interesting part.</strong> The retriever reliably finds the right section; it often returns a neighbouring chunk, because adjacent chunks overlap and look almost identical to the embedder. So the clearest lever is chunk size or hybrid lexical-plus-dense retrieval, not more prompt tuning.</li>
+      <li><strong>Small sample, stated plainly.</strong> The run covers 11 questions because Gemini's free tier caps daily requests and each question needs three calls (answer plus two judges). The harness runs at any size and refreshes with one command.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="stack"><p class="kicker">Stack</p><h2 id="stack">Cheap to run, easy to swap.</h2><p>Python · BeautifulSoup · sentence-transformers · ChromaDB · Gemini · FastAPI · Docker</p><p>Generation sits behind one module, so swapping the model provider is a one-file change.</p>
+    <div class="links"><a class="btn primary" href="https://anoopibrampur.github.io/secrag/" target="_blank" rel="noopener">Try the search ↗</a><a class="btn" href="../index.html#work">Back to selected work</a></div>
+  </section>
+</main>
+<footer class="wrap"><p>A project by <a href="../index.html">Anoop Ibrampur</a>. Public SEC EDGAR filings. Not investment advice.</p></footer>
+</body></html>

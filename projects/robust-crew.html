@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="robust-crew: delay-robust airline crew scheduling, tested by replaying real days of American Airlines operations at Charlotte with their actual delays. A project by Anoop Ibrampur.">
+  <title>robust-crew — Anoop Ibrampur</title>
+  <link rel="stylesheet" href="../assets/project.css">
+</head>
+<body>
+<a class="skip" href="#project">Skip to case study</a>
+<nav aria-label="Project navigation"><div class="wrap"><a class="brand" href="../index.html">Anoop Ibrampur</a><a href="../index.html#work">All projects ↗</a></div></nav>
+<main id="project" class="wrap">
+<header class="hero">
+    <p class="kicker">Operations research / Machine learning / 2026</p>
+    <h1>robust-crew</h1>
+    <p class="lead">Crew schedules that hold up when flights run late.</p>
+    <p class="intro">A crew schedule that is optimal on scheduled times is fragile: crews connect through tight turns, and one late inbound flight ripples through the rest of their day. This project asks whether robustness can be bought cheaply, and judges every plan by re-flying real days of American Airlines operations at Charlotte (CLT) with the delays that actually happened.</p>
+    <div class="links"><a class="btn primary" href="https://github.com/AnoopIbrampur/robust-crew" target="_blank" rel="noopener">Code &amp; results ↗</a></div>
+    <p class="credit">Extends a class report on constraint satisfaction for airline scheduling · Synthetic crews, real flights</p>
+  </header>
+  <figure class="preview"><a href="https://github.com/AnoopIbrampur/robust-crew" target="_blank" rel="noopener" aria-label="Open the robust-crew repository"><img src="../assets/projects/robust-crew-tradeoff.jpg" width="1400" height="537" alt="Trade-off curve between crews used and crew-caused delay." loading="lazy"></a><figcaption>The deliverable is the trade-off between crews and delay, not one number.</figcaption></figure>
+
+  <section aria-labelledby="system"><p class="kicker">Approach</p><h2 id="system">Predict, optimize, replay.</h2>
+    <ol class="architecture" aria-label="Four-stage method">
+      <li><span class="step">01 / Enumerate</span><h3>Legal pairings</h3><p>A constraint-satisfaction core enumerates crew pairings with forward checking, using FAA Part 117 duty and flight-time limits.</p></li>
+      <li><span class="step">02 / Predict</span><h3>Break risk</h3><p>A LightGBM model, calibrated on a held-out window, predicts the chance each crew connection breaks from planning features like slack, stations and aircraft rotation.</p></li>
+      <li><span class="step">03 / Optimize</span><h3>Set partitioning</h3><p>OR-Tools CP-SAT covers every flight exactly once, with break risk as a soft penalty. The penalty weight was chosen on calibration days under a +2% pay-hour cap set before testing.</p></li>
+      <li><span class="step">04 / Replay</span><h3>Real delays</h3><p>Each plan re-flies the real day. Late inbounds propagate, crews past their duty limit are replaced, and day-of repair can swap crews and call reserves.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="results"><p class="kicker">Results</p><h2 id="results">About half the delay, for a few more crews.</h2>
+    <div class="stats"><div><strong>−47%</strong><span>Crew-caused delay, 62 summer test days</span></div><div><strong>−49%</strong><span>Crew-caused delay, 61 winter test days</span></div><div><strong>+3.9</strong><span>Crews per day (summer)</span></div><div><strong>+0.007</strong><span>AUC gain from operations features</span></div></div>
+    <div class="table-wrap"><table class="results">
+      <thead><tr><th>Summer test (62 days), per day</th><th>Crew-caused delay</th><th>Broken connections</th><th>Crews used</th></tr></thead>
+      <tbody>
+        <tr><td>Cheapest plan</td><td>711 min</td><td>44.2</td><td>111.3</td></tr>
+        <tr><td>Robust plan</td><td>376 min</td><td>35.2</td><td>115.3</td></tr>
+        <tr><td>Cheapest plan + day-of repair</td><td>223 min</td><td>37.9</td><td>114.2</td></tr>
+        <tr class="best"><td>Robust plan + day-of repair</td><td>125 min</td><td>31.7</td><td>117.1</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="points">
+      <li><strong>Repair is the bigger lever.</strong> Swapping crews and calling reserves removes most crew-caused delay whatever the plan. Robust planning still adds to it: −99 min/day in summer (95% CI −151 to −55).</li>
+      <li><strong>More than lucky tie-breaking.</strong> Re-solving the cheapest plan five ways among equally cheap schedules gave 697 to 735 min/day. The robust plan's 376 beats every one.</li>
+      <li><strong>Two-day pairings.</strong> Letting crews rest overnight at a spoke lifts the share of plannable flights from about 57% to 67%.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="limits"><p class="kicker">What didn't work</p><h2 id="limits">The honest list.</h2><dl class="decisions">
+    <div><dt>Operations features barely help</dt><dd>A morning-of model with weather and delays so far gained only +0.007 AUC (summer) and +0.008 (winter) over the planning model.</dd></div>
+    <div><dt>The hard-constraint planner mostly fails</dt><dd>Forbidding risky connections outright leaves no exact cover on most days. Soft penalties are the better tool here.</dd></div>
+    <div><dt>Probabilities drift with the season</dt><dd>Calibrated on May–June, the model under-predicts breaks in the stormy summer and over-predicts in the calm winter. Ranking holds up.</dd></div>
+    <div><dt>A cost the totals don't show</dt><dd>The robust plan doesn't reduce crews replaced at their duty limit, and in winter has slightly more. They're counted as their own row.</dd></div>
+    <div><dt>Simplified world</dt><dd>Synthetic crews, no rest, cumulative or contractual rules, no deadheads, one hub, and delay measured in flight minutes rather than passenger minutes.</dd></div>
+  </dl></section>
+
+  <section aria-labelledby="stack"><p class="kicker">Stack</p><h2 id="stack">Classical optimization, honest replay.</h2><p>Python · LightGBM · OR-Tools CP-SAT · DuckDB · Streamlit · BTS on-time data</p>
+    <div class="links"><a class="btn primary" href="https://github.com/AnoopIbrampur/robust-crew" target="_blank" rel="noopener">Code &amp; full results ↗</a><a class="btn" href="../index.html#work">Back to selected work</a></div>
+  </section>
+</main>
+<footer class="wrap"><p>A project by <a href="../index.html">Anoop Ibrampur</a>. Flights, aircraft rotations, delays and weather are real; crews are synthetic and crew rules are simplified. No claim of legal or contractual compliance.</p></footer>
+</body></html>

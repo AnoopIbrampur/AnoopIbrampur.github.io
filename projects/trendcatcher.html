@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Trend Catcher: tells short-form creators which topics are worth a video right now, scored on whether attention will still be there, and backtested walk-forward. A project by Anoop Ibrampur.">
+  <title>Trend Catcher — Anoop Ibrampur</title>
+  <link rel="stylesheet" href="../assets/project.css">
+</head>
+<body>
+<a class="skip" href="#project">Skip to case study</a>
+<nav aria-label="Project navigation"><div class="wrap"><a class="brand" href="../index.html">Anoop Ibrampur</a><a href="../index.html#work">All projects ↗</a></div></nav>
+<main id="project" class="wrap">
+<header class="hero">
+    <p class="kicker">Machine learning / Trend detection / 2026</p>
+    <h1>Trend Catcher</h1>
+    <p class="lead">Finding trends while there's still time to post.</p>
+    <p class="intro">"Trending" lists show what is already big. A creator needs a topic with enough audience left that a video posted tomorrow still finds viewers. Trend Catcher scores rising topics across TikTok, YouTube, Google Trends and Wikipedia on that remaining attention, then writes brand-safety checks and video briefs with a local LLM.</p>
+    <div class="links"><a class="btn primary" href="https://anoopibrampur.github.io/trendcatcher/" target="_blank" rel="noopener">Open live demo ↗</a><a class="btn" href="https://github.com/AnoopIbrampur/trendcatcher" target="_blank" rel="noopener">Source code</a></div>
+    <p class="credit">Solo project · Free data sources only · Briefs generated locally</p>
+  </header>
+  <figure class="preview"><a href="https://anoopibrampur.github.io/trendcatcher/" target="_blank" rel="noopener" aria-label="Open the Trend Catcher demo"><img src="../assets/projects/trendcatcher-card.jpg" width="1400" height="875" alt="A trend card: signals from YouTube and Wikipedia on the left, a locally generated video brief on the right." loading="lazy"></a><figcaption>A trend card: the signals on the left, a locally generated brief on the right.</figcaption></figure>
+
+  <section aria-labelledby="question"><p class="kicker">The most useful moment</p><h2 id="question">The first label asked the wrong question.</h2><p>The first scorer ranked topics by breakout ratio (today's views against their 7-day normal) and asked whether views would keep rising over the next 3 days. The walk-forward backtest said no: breakout picks kept rising 18% of the time, against 24% for random candidates. On Wikipedia, a news spike peaks the day it appears and then decays.</p><p>That wasn't a modeling bug. A creator doesn't need views to keep climbing, only for the audience to still be there. The new label: does the topic stay at 2× or more of its normal views for the next 3 days?</p></section>
+
+  <section aria-labelledby="system"><p class="kicker">How it works</p><h2 id="system">Small model, honest backtest.</h2>
+    <ol class="architecture" aria-label="Four-stage pipeline">
+      <li><span class="step">01 / Collect</span><h3>What's reachable</h3><p>TikTok Creative Center, YouTube, Google Trends RSS and Wikipedia top lists. Instagram and Reddit weren't usable without approval.</p></li>
+      <li><span class="step">02 / Score</span><h3>Logistic regression</h3><p>Five features, refit walk-forward each day on fully observed labels. A test checks that features don't change when the future is removed.</p></li>
+      <li><span class="step">03 / Merge</span><h3>One trend, many platforms</h3><p>Embeddings plus a word-overlap rule join <code>#digger</code>, the Wikipedia film article and the YouTube trailer.</p></li>
+      <li><span class="step">04 / Brief</span><h3>Local LLM</h3><p>A local Qwen model via Ollama writes briefs only from collected evidence, and must answer "unclear" rather than guess.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="results"><p class="kicker">Results</p><h2 id="results">Most of the signal is the simple ratio.</h2>
+    <p>Share of each day's top 20 picks that stayed hot:</p>
+    <div class="table-wrap"><table class="results">
+      <thead><tr><th>Region</th><th>Days</th><th>Trend Catcher</th><th>Breakout ratio alone</th><th>Most-viewed list</th><th>Random</th></tr></thead>
+      <tbody>
+        <tr><td>Worldwide</td><td>41</td><td><strong>75.6%</strong></td><td>71.0%</td><td>54.4%</td><td>24.7%</td></tr>
+        <tr><td>United States</td><td>42</td><td><strong>71.8%</strong></td><td>63.8%</td><td>56.1%</td><td>22.7%</td></tr>
+        <tr><td>United Kingdom</td><td>43</td><td><strong>70.3%</strong></td><td>65.2%</td><td>56.0%</td><td>20.0%</td></tr>
+        <tr><td>India</td><td>36</td><td><strong>83.1%</strong></td><td>79.6%</td><td>40.6%</td><td>34.7%</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="points">
+      <li><strong>The model adds 4–8 points</strong> on top of the plain breakout ratio.</li>
+      <li><strong>My hand-tuned heuristic was worse than the plain ratio</strong> (61.6% worldwide). Without the backtest it would have shipped.</li>
+      <li><strong>Canada and Australia</strong> have only 8–22 testable days, so their results are indicative, not proven.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="wrong"><p class="kicker">Measuring what looked fine</p><h2 id="wrong">A false merge is worse than a missed one.</h2><dl class="decisions">
+    <div><dt>Embeddings over-merge short strings</dt><dd>"wuthering waves" and "Wuthering Heights" score 0.90 similarity, so a merge needs high similarity and one item's words contained in the other's.</dd></div>
+    <div><dt>A brand-safety tool can't make this mistake</dt><dd>An early title rule attached a university hashtag to a Wikipedia article about allegations at that university. The rule is now limited to video and post titles, with a regression test.</dd></div>
+    <div><dt>A full audit found what spot checks missed</dt><dd>Hand-labelling all 89 merged pairs showed the English-only embedding model treats any two texts in Indian scripts as near-identical. Requiring a shared word took precision from 87.6% to 97.5%.</dd></div>
+    <div><dt>Thin evidence, wrong briefs</dt><dd>With nothing to go on, the model read <code>#balloonfiesta</code> as party decorations. TikTok-only hashtags now get a name-matched Wikipedia hint, clearly labelled.</dd></div>
+  </dl></section>
+
+  <section aria-labelledby="stack"><p class="kicker">Next and stack</p><h2 id="stack">What's next.</h2><p>Backtest TikTok once enough snapshots exist (its scoring is still a heuristic), and measure whether trends really hit TikTok before YouTube, now that the app records when each source first sees a trend.</p><p>Python · logistic regression · embeddings · Ollama · FastAPI</p>
+    <div class="links"><a class="btn primary" href="https://anoopibrampur.github.io/trendcatcher/" target="_blank" rel="noopener">Open live demo ↗</a><a class="btn" href="https://github.com/AnoopIbrampur/trendcatcher/blob/main/docs/case-study.md" target="_blank" rel="noopener">Full write-up</a><a class="btn" href="../index.html#work">Back to selected work</a></div>
+  </section>
+</main>
+<footer class="wrap"><p>A project by <a href="../index.html">Anoop Ibrampur</a>. Uses public TikTok Creative Center, YouTube, Google Trends and Wikipedia data.</p></footer>
+</body></html>

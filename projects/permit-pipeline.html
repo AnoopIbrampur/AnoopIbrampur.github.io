@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="permit-pipeline: turns Virginia data-center air permits into versioned, source-linked records of every generator, checked against each permit&#x27;s own numbers. A project by Anoop Ibrampur.">
+  <title>permit-pipeline — Anoop Ibrampur</title>
+  <link rel="stylesheet" href="../assets/project.css">
+</head>
+<body>
+<a class="skip" href="#project">Skip to case study</a>
+<nav aria-label="Project navigation"><div class="wrap"><a class="brand" href="../index.html">Anoop Ibrampur</a><a href="../index.html#work">All projects ↗</a></div></nav>
+<main id="project" class="wrap">
+<header class="hero">
+    <p class="kicker">Document extraction / Data engineering / 2026</p>
+    <h1>permit-pipeline</h1>
+    <p class="lead">Every generator in Virginia's data-center permits, as data.</p>
+    <p class="intro">A data center in Virginia needs an air permit for its generators, and the permit lists each one. This pipeline turns each permit's equipment table into one record per generator: how many units, maker, model, kW rating, fuel, and the page it came from. Records are versioned, so you can ask what the data said on any past date, and each site is linked to the company behind it, with evidence.</p>
+    <div class="links"><a class="btn primary" href="https://anoopibrampur.github.io/permit-pipeline/" target="_blank" rel="noopener">Browse every generator ↗</a><a class="btn" href="https://github.com/AnoopIbrampur/permit-pipeline" target="_blank" rel="noopener">Source code</a></div>
+    <p class="credit">Solo project · Public Virginia DEQ permits</p>
+  </header>
+
+  <section aria-labelledby="system"><p class="kicker">How it works</p><h2 id="system">A row that fails is held, not guessed.</h2>
+    <ol class="architecture" aria-label="Pipeline stages">
+      <li><span class="step">01 / Collect</span><h3>Exact documents</h3><p>Every document is stored as received, keyed by its SHA-256 and retrieval time. Re-posted bytes count as a new document.</p></li>
+      <li><span class="step">02 / Read</span><h3>Tables, row by row</h3><p>Ruled tables are rebuilt from PyMuPDF's table detection, because PDF text often lists a table column by column. Scanned pages go through Tesseract.</p></li>
+      <li><span class="step">03 / Check</span><h3>Against the permit itself</h3><p>Does "Six (6)" agree with itself? Do the unit IDs add up to the count? Are IDs in the permit's conditions missing from the table?</p></li>
+      <li><span class="step">04 / Version</span><h3>Append-only history</h3><p>Re-runs write nothing new. Better reads become corrections, newer permits new documents, and dropped rows are retracted, not deleted.</p></li>
+    </ol>
+    <div class="operations"><h3>Owners, with evidence</h3><p>Cover letters give the legal entity. Where the company isn't named, links come from outside records with the evidence kept, marked <em>direct</em> or <em>inferred</em>. Links with no evidence from the permit are rejected.</p></div>
+  </section>
+
+  <section aria-labelledby="eval"><p class="kicker">How far to trust it</p><h2 id="eval">Three held-out rounds.</h2>
+    <p>I scored the extractor against hand labels typed from page images, never from the text the extractor reads, on permits it had never seen. Each round's failures were fixed before the next, so each number describes the code at that point.</p>
+    <div class="table-wrap"><table class="results">
+      <thead><tr><th>Held-out round</th><th>Permits</th><th>Rows found</th><th>Found rows fully correct</th></tr></thead>
+      <tbody>
+        <tr><td>First</td><td>7</td><td>55%</td><td>75%</td></tr>
+        <tr><td>Second</td><td>6</td><td>67%</td><td>70%</td></tr>
+        <tr class="best"><td>Third</td><td>5</td><td>87%</td><td>100%</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="points">
+      <li><strong>No wrong count got through in round three.</strong> 368 of 563 generators passed every check; the rest were held because of one unit-ID format the parser hadn't seen.</li>
+      <li><strong>The cross-check caught my own mistake.</strong> Comparing tables with the IDs in the permit's conditions found an error in my answer key.</li>
+      <li><strong>The LLM fallback is safe but idle.</strong> A local LLM can add rows only where the permit's checks allow it; on these permits it no longer adds anything.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="results"><p class="kicker">What the data shows</p><h2 id="results">The paperwork is changing in 2026.</h2>
+    <div class="stats"><div><strong>5,370</strong><span>Generators passing every check</span></div><div><strong>11.8 GW</strong><span>At 43 sites</span></div><div><strong>12 of 25</strong><span>2026 permits mention SCR (1 of 22 before)</span></div><div><strong>45 of 46</strong><span>Sites linked to a company</span></div></div>
+    <p>From 47 of the 194 permits DEQ lists. Five permits allow generators to run outside emergencies: 767 units and 2.2 GW, all in permit documents issued in 2026. Before 2026 nothing in the sample was larger than 3.1 MW; this year's permits include 4.0 MW units. The permits don't say what the extra running hours are for, and the write-up says so.</p>
+  </section>
+
+  <section aria-labelledby="stack"><p class="kicker">Stack</p><h2 id="stack">Small, checkable, versioned.</h2><p>Python · PyMuPDF · Tesseract OCR · local LLM fallback · entity resolution · pytest</p>
+    <div class="links"><a class="btn primary" href="https://anoopibrampur.github.io/permit-pipeline/" target="_blank" rel="noopener">Browse every generator ↗</a><a class="btn" href="https://github.com/AnoopIbrampur/permit-pipeline/blob/main/FINDINGS.md" target="_blank" rel="noopener">Read the findings</a><a class="btn" href="https://github.com/AnoopIbrampur/permit-pipeline/blob/main/eval/README.md" target="_blank" rel="noopener">Evaluation details</a><a class="btn" href="../index.html#work">Back to selected work</a></div>
+  </section>
+</main>
+<footer class="wrap"><p>A project by <a href="../index.html">Anoop Ibrampur</a>. Public Virginia DEQ permits. Names of individuals in cover letters are redacted before anything is stored.</p></footer>
+</body></html>
