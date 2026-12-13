@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="DrugSupply Watch: a nightly watchlist of US drugs most likely to enter a new FDA-listed shortage, built from public data and tested walk-forward. A project by Anoop Ibrampur.">
+  <title>DrugSupply Watch — Anoop Ibrampur</title>
+  <link rel="stylesheet" href="../assets/project.css">
+</head>
+<body>
+<a class="skip" href="#project">Skip to case study</a>
+<nav aria-label="Project navigation"><div class="wrap"><a class="brand" href="../index.html">Anoop Ibrampur</a><a href="../index.html#work">All projects ↗</a></div></nav>
+<main id="project" class="wrap">
+<header class="hero">
+    <p class="kicker">Forecasting / Public health data / 2026</p>
+    <h1>DrugSupply Watch</h1>
+    <p class="lead">An early-warning list for US drug shortages.</p>
+    <p class="intro">DrugSupply Watch estimates which drugs are most likely to enter a new FDA-listed shortage in the next 90 days. It publishes a ranked watchlist with plain-English reasons and updates itself every night on free infrastructure.</p>
+    <div class="links"><a class="btn primary" href="https://anoopibrampur.github.io/drugsupply-watch/" target="_blank" rel="noopener">Open the watchlist ↗</a><a class="btn" href="https://github.com/AnoopIbrampur/drugsupply-watch" target="_blank" rel="noopener">Source code</a></div>
+    <p class="credit">Solo project · Public government data only · $0 to run · Built with Claude Code as a coding assistant</p>
+  </header>
+  <figure class="preview"><a href="https://anoopibrampur.github.io/drugsupply-watch/" target="_blank" rel="noopener" aria-label="Open the DrugSupply Watch watchlist"><img src="../assets/projects/drugsupply-watch.jpg" width="800" height="563" alt="The DrugSupply Watch watchlist, with ranked drugs and the reasons behind each score." loading="lazy"></a><figcaption>The weekly watchlist, with the exact reasons behind each drug's score.</figcaption></figure>
+
+  <section aria-labelledby="question"><p class="kicker">The problem</p><h2 id="question">A good AUC can still be a useless list.</h2><p>New shortages are rare: about 0.25% of drug families per 90 days. A 2024 UC Berkeley project on this problem reported about 93% AUC but about 0.1% precision after calibration. So AUC wasn't the goal. The bar was a short watchlist worth reading, with precision, recall, lead time and calibration reported honestly.</p><p>The constraints: free and non-commercial, public government data only, no clinical advice, and every feature built only from data that was public on its date.</p></section>
+
+  <section aria-labelledby="data"><p class="kicker">The hard part</p><h2 id="data">The labels didn't exist.</h2><dl class="decisions">
+    <div><dt>No shortage history to train on</dt><dd>openFDA had 1,604 records and only 19 were resolved; FDA's historical file returned a 404. I rebuilt 2014–2026 from about 460 weekly Internet Archive captures of FDA's shortage page. 4 of the 5 new shortages FDA listed in 2026 appeared in the rebuild 3 to 6 days after their official posting date.</dd></div>
+    <div><dt>One renaming created 129 fake shortages</dt><dd>In one week of September 2023, FDA renamed its listings. Keying every drug to a stable family (active ingredient, form and route) instead of a name took 2023 from 185 "new" shortages to 42.</dd></div>
+    <div><dt>Messy names became tested rules</dt><dd>"mg" matched magnesium and "ER" matched erbium. In the end 97% of names ever listed as current map to a drug family; the rest are listed in the repo, not guessed.</dd></div>
+  </dl></section>
+
+  <section aria-labelledby="system"><p class="kicker">Approach</p><h2 id="system">No future data, anywhere.</h2>
+    <ol class="architecture" aria-label="Four-stage pipeline">
+      <li><span class="step">01 / Rebuild</span><h3>Public sources</h3><p>FDA, openFDA, Medicaid prices and Internet Archive copies become drug families with dated shortages.</p></li>
+      <li><span class="step">02 / Table</span><h3>1.9M weekly rows</h3><p>Shortage history, manufacturer counts and exits, recalls and prices. A test recomputes every feature with data cut off at week <em>t</em> and fails if anything changes.</p></li>
+      <li><span class="step">03 / Backtest</span><h3>Walk-forward</h3><p>Retrain each January, score that year, never train on a label that wasn't yet known. Settings fixed in advance.</p></li>
+      <li><span class="step">04 / Publish</span><h3>Nightly site + RSS</h3><p>A calibrated model with exact reasons, plus frozen weekly predictions on a public branch.</p></li>
+    </ol>
+    <div class="operations"><h3>Proving it live</h3><p>Since November 2026, each week's full ranking is saved to a public branch that is never rewritten, under scoring rules committed before any result existed. The first full week reaches its 90 days around February 2027.</p><a href="https://anoopibrampur.github.io/drugsupply-watch/track-record.html" target="_blank" rel="noopener">See the track record page ↗</a></div>
+  </section>
+
+  <section aria-labelledby="results"><p class="kicker">Results</p><h2 id="results">The simple model tied the complex one.</h2>
+    <p>186 shortages could be scored at a 4-week lead, across 2017 and 2020 to 2026.</p>
+    <div class="table-wrap"><table class="results">
+      <thead><tr><th>Model</th><th>Flagged in top 100, 4+ weeks early</th><th>Precision, top 50</th><th>PR-AUC</th></tr></thead>
+      <tbody>
+        <tr><td>Random</td><td>3%</td><td>0.3%</td><td>0.0026</td></tr>
+        <tr><td>Hand-written rule</td><td>8%</td><td>0.9%</td><td>0.0056</td></tr>
+        <tr class="best"><td>Logistic regression (12 features)</td><td>23% (95% CI 17–29%)</td><td>2.0%</td><td>0.0099</td></tr>
+        <tr><td>LightGBM (35 features)</td><td>20% (95% CI 15–26%)</td><td>1.8%</td><td>0.0086</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="points">
+      <li><strong>I shipped logistic regression.</strong> Its score is a sum of per-feature terms, so the "why" shown for each drug is exact, not approximated.</li>
+      <li><strong>What kind of drug it is carries most of the signal.</strong> Four basic features reach 17%. Supply-side data lifts LightGBM only to 20% with overlapping intervals, so I don't claim it helps.</li>
+      <li><strong>Raw probabilities were overconfident.</strong> The top 0.1% claimed 11.5% and came true 4.1% of the time; after calibration they claim 2.6% against 1.9% observed.</li>
+      <li><strong>It's still imprecise.</strong> Only about 1 in 50 flagged drug-weeks led to a shortage, and the site says so on every page.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="wrong"><p class="kicker">What I got wrong</p><h2 id="wrong">Mistakes worth keeping.</h2><dl class="decisions">
+    <div><dt>My first headline metric favoured random guessing</dt><dd>Counting a drug as caught if it hit the top-k in any of 13 weeks gave a reshuffling random list 13 tries. I replaced it with a fixed-lead version, wrote a test that demonstrates the bias, and kept both numbers in the model card.</dd></div>
+    <div><dt>I almost used a leaky feature</dt><dd>Rebuilding past manufacturer counts from today's files missed about a third of 2016 drug families. Supply features now read 25 archived directories: coarser, but true to what was public.</dd></div>
+    <div><dt>A green pipeline wasn't a healthy one</dt><dd>The first cloud run "succeeded" while FDA's site silently blocked GitHub's servers. I switched to openFDA after confirming the two lists matched, instead of working around the block.</dd></div>
+    <div><dt>A gitignore rule hid my data files</dt><dd>Tests passed locally and failed in a clean clone. Now every release is checked from a clean clone.</dd></div>
+  </dl></section>
+
+  <section aria-labelledby="stack"><p class="kicker">Engineering and limits</p><h2 id="stack">$0, 2.5 minutes a night.</h2>
+    <div class="stats"><div><strong>~4,500</strong><span>Lines of code</span></div><div><strong>110</strong><span>Tests</span></div><div><strong>72 MB</strong><span>Saved state (from ~5 GB raw)</span></div><div><strong>$0</strong><span>Running cost</span></div></div>
+    <p>If a source is down, the run continues on the last good data and the site shows how fresh each source is. It catches about 1 in 4 shortages and misses the rest; about 3% of FDA's names aren't matched; FDA inspection results aren't in the model yet; and Medicaid prices miss most hospital injectables.</p>
+    <p>Python · DuckDB · Parquet · scikit-learn · LightGBM · GitHub Actions · GitHub Pages</p>
+    <div class="links"><a class="btn primary" href="https://anoopibrampur.github.io/drugsupply-watch/" target="_blank" rel="noopener">Open the watchlist ↗</a><a class="btn" href="https://github.com/AnoopIbrampur/drugsupply-watch/blob/main/docs/model_card.md" target="_blank" rel="noopener">Model card</a><a class="btn" href="https://github.com/AnoopIbrampur/drugsupply-watch/blob/main/docs/data_audit.md" target="_blank" rel="noopener">Data audit</a><a class="btn" href="../index.html#work">Back to selected work</a></div>
+  </section>
+</main>
+<footer class="wrap"><p>A project by <a href="../index.html">Anoop Ibrampur</a>. Public FDA, openFDA and Medicaid data. Not clinical advice.</p></footer>
+</body></html>

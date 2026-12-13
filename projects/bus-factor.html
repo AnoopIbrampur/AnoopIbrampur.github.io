@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Internet Bus Factor: how many people keep the most-used open-source packages alive, with a pre-registered forecast of which projects go quiet. A project by Anoop Ibrampur.">
+  <title>Internet Bus Factor — Anoop Ibrampur</title>
+  <link rel="stylesheet" href="../assets/project.css">
+</head>
+<body>
+<a class="skip" href="#project">Skip to case study</a>
+<nav aria-label="Project navigation"><div class="wrap"><a class="brand" href="../index.html">Anoop Ibrampur</a><a href="../index.html#work">All projects ↗</a></div></nav>
+<main id="project" class="wrap">
+<header class="hero">
+    <p class="kicker">Open source / Forecasting / 2026</p>
+    <h1>Internet Bus Factor</h1>
+    <p class="lead">How many people keep the internet's packages alive?</p>
+    <p class="intro">Python's most used packages are free, and many depend on one or two volunteers. I mapped which widely used packages rest on very few people, what depends on them, and forecast which will go quiet, in a way that gets checked in public.</p>
+    <div class="links"><a class="btn primary" href="https://anoopibrampur.github.io/bus-factor/" target="_blank" rel="noopener">Open the site ↗</a><a class="btn" href="https://github.com/AnoopIbrampur/bus-factor" target="_blank" rel="noopener">Source code</a></div>
+    <p class="credit">Solo project · Pre-registered tests · Runs on free GitHub infrastructure</p>
+  </header>
+  <figure class="preview"><a href="https://anoopibrampur.github.io/bus-factor/" target="_blank" rel="noopener" aria-label="Open the Internet Bus Factor site"><img src="../assets/projects/bus-factor.jpg" width="556" height="478" alt="Home page of the Internet Bus Factor site." loading="lazy"></a><figcaption>The live site's home page.</figcaption></figure>
+
+  <section aria-labelledby="question"><p class="kicker">The question</p><h2 id="question">When one volunteer stops, everyone feels it.</h2><p>left-pad (2016), event-stream (2018), colors and faker (2022), and the xz backdoor (2024), where an attacker spent about two years earning a lone maintainer's trust. Each showed how much rests on very few people. I wanted three answers in public: which packages are most concentrated, what depends on them, and whether going quiet can be forecast.</p></section>
+
+  <section aria-labelledby="system"><p class="kicker">What I built</p><h2 id="system">From git history to a checked forecast.</h2>
+    <ol class="architecture" aria-label="Four-stage pipeline">
+      <li><span class="step">01 / Map</span><h3>Top 5,000 PyPI packages</h3><p>3,847 repos, about 6,000 git histories and a dependency graph with 14,642 edges.</p></li>
+      <li><span class="step">02 / Measure</span><h3>Point-in-time health</h3><p>Active people, bus factor, concentration, trend and handovers, recomputable at any past date.</p></li>
+      <li><span class="step">03 / Forecast</span><h3>Quiet in 12 months?</h3><p>Tested walk-forward on four past years, plus a survival curve for how long a project may stay silent.</p></li>
+      <li><span class="step">04 / Publish</span><h3>Static pages</h3><p>A failure simulator per package and a browser-side checker for your own requirements tree.</p></li>
+    </ol>
+    <div class="operations"><h3>Free infrastructure, weekly</h3><p>Six resumable GitHub Actions shards clone about 6,000 repos in under 15 minutes. State lives as release assets, the URL map is encrypted, and forecasts are frozen weekly in public before outcomes exist.</p></div>
+  </section>
+
+  <section aria-labelledby="hard"><p class="kicker">Hard parts</p><h2 id="hard">Rules first, results second.</h2><dl class="decisions">
+    <div><dt>Survivor bias</dt><dd>Today's top list only contains survivors, so the cohort comes from a 2022 ecosyste.ms archive, a 9 GB Postgres dump streamed through <code>pg_restore</code> on a GitHub runner. Missing repo links and deleted repos are reported, with a worst-case base rate.</dd></div>
+    <div><dt>Point-in-time correctness</dt><dd>Every feature drops commits after the cutoff first. Tests inject future commits and fail if any value moves, and training rows are only used once their 12-month outcome had finished.</dd></div>
+    <div><dt>Pre-registration</dt><dd>The outcome, comparison, metric and pass rule were committed before any model was scored. I disclosed my own post-result bug in the model-saving code; the fix changed no numbers.</dd></div>
+    <div><dt>Privacy and safety</dt><dd>No names, usernames or repo links are published, and there's no ranking by weakness. Combining "looks quiet" with "few contributors" is the profile the xz attacker searched for, and the site shouldn't make it easier to find.</dd></div>
+  </dl></section>
+
+  <section aria-labelledby="results"><p class="kicker">Results</p><h2 id="results">Quiet is not abandoned.</h2>
+    <div class="stats"><div><strong>50%</strong><span>Of packages where one person made half the past year's commits</span></div><div><strong>0.87</strong><span>Forecast ROC-AUC (best simple rule 0.82)</span></div><div><strong>~4 in 10</strong><span>Year-quiet projects that later woke up</span></div><div><strong>3 of 4</strong><span>Pre-registered tests passed</span></div></div>
+    <ul class="points">
+      <li><strong>Forecast.</strong> LightGBM on git features beat the best simple rule: log loss 0.299 against 0.344 (gain CI 0.039 to 0.052), with close calibration. Both logistic and LightGBM beat both baselines in every test year.</li>
+      <li><strong>Survival curve.</strong> A discrete-time hazard beat Kaplan–Meier at every horizon, but runs low at 2 years (said 33%, saw 46% in the top tenth). I published that instead of quietly recalibrating.</li>
+      <li><strong>One pass, one fail.</strong> Recalibrating the curve didn't clear its log-loss bar, so it wasn't adopted. A revival model passed narrowly. Both were published the same way.</li>
+      <li><strong>npm.</strong> Among the top 100 npm packages, 73% have one person making half the commits, with a median of 3.5 active people against 18 on PyPI. No npm forecast, because no model was tested there.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="stack"><p class="kicker">Next and stack</p><h2 id="stack">Graded in public.</h2><p>Next: grade the first live week in November 2027, add issue and review activity as point-in-time features, and test whether the PyPI forecast transfers to npm under its own pre-registration.</p><p>Python · uv · pandas · Parquet · scikit-learn · LightGBM · httpx · Jinja2 · pytest · GitHub Actions · GitHub Pages</p>
+    <div class="links"><a class="btn primary" href="https://anoopibrampur.github.io/bus-factor/" target="_blank" rel="noopener">Open the site ↗</a><a class="btn" href="https://github.com/AnoopIbrampur/bus-factor/blob/main/docs/model_card.md" target="_blank" rel="noopener">Model card</a><a class="btn" href="../index.html#work">Back to selected work</a></div>
+  </section>
+</main>
+<footer class="wrap"><p>A project by <a href="../index.html">Anoop Ibrampur</a>. No maintainer names, usernames or repo links are published.</p></footer>
+</body></html>

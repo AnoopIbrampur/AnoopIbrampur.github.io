@@ -269,7 +269,7 @@ h2 em{font-style:italic;color:var(--accent)}
         <p>An early-warning watchlist for new US drug shortages, built only from public FDA and Medicaid data. FDA doesn't publish its shortage history, so I rebuilt 12 years of it from about 460 Internet Archive captures of FDA's own page, keyed every drug to a stable ingredient, form and route, and tested the model year by year using only what was public at the time. Each week's predictions are frozen in public before the outcomes are known.</p>
         <div class="pills"><span class="pill">Top-100 list flags <b>1 in 4</b> new shortages a month early, vs <b>1 in 30</b> for random</span><span class="pill"><b>3,393</b> drug families tracked</span><span class="pill">Runs nightly for <b>$0</b></span></div>
         <p class="stackline">Python · logistic regression with exact per-drug reasons · walk-forward backtest · GitHub Actions · solo project</p>
-        <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/drugsupply-watch/" target="_blank" rel="noopener">Open the watchlist ↗</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/drugsupply-watch/blob/main/docs/case_study.md" target="_blank" rel="noopener">Case study</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/drugsupply-watch" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/drugsupply-watch/" target="_blank" rel="noopener">Open the watchlist ↗</a><a class="btn line-btn sm" href="./projects/drugsupply-watch.html">Case study</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/drugsupply-watch" target="_blank" rel="noopener">Code</a></div>
       </article>
 
       <article class="proj wide">
@@ -278,7 +278,7 @@ h2 em{font-style:italic;color:var(--accent)}
         <p>Where in New York can you actually use a bathroom right now? I merged 15 open data sources into 80,656 places with restroom evidence and parsed opening hours, then measured walking time from every subway entrance to the nearest free restroom open at that hour, under a pre-registered analysis. A second page explains NYC delivery workers' new legal right to a restroom at pickup and shows public restrooms open now. The restroom-likelihood model is built but not yet tested, so the site ships the simple baseline.</p>
         <div class="pills"><span class="pill">At 11 pm, <b>85%</b> of subway entries have no open restroom within a 10-min walk, vs <b>14%</b> at 9 am</span><span class="pill"><b>98%</b> precision on cross-source matching</span><span class="pill">Open data only</span></div>
         <p class="stackline">Python · OpenStreetMap walking graph · NYC Open Data · GitHub Actions · solo project</p>
-        <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/nyc-restrooms/" target="_blank" rel="noopener">Open the map ↗</a><a class="btn line-btn sm" href="https://anoopibrampur.github.io/nyc-restrooms/worker/" target="_blank" rel="noopener">Delivery-worker page ↗</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/nyc-restrooms" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/nyc-restrooms/" target="_blank" rel="noopener">Open the map ↗</a><a class="btn line-btn sm" href="https://anoopibrampur.github.io/nyc-restrooms/worker/" target="_blank" rel="noopener">Delivery-worker page ↗</a><a class="btn line-btn sm" href="./projects/nyc-restrooms.html">Case study</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/nyc-restrooms" target="_blank" rel="noopener">Code</a></div>
       </article>
 
       <article class="proj wide">
@@ -319,7 +319,7 @@ h2 em{font-style:italic;color:var(--accent)}
         <p>How many people keep the most-used open-source packages alive? I read the git history of about 9,000 repos behind the top PyPI and npm packages and forecast which projects go quiet, under test rules committed before seeing any result. No maintainer names are published.</p>
         <div class="pills"><span class="pill">Forecast ROC-AUC <b>0.87</b> vs <b>0.82</b> for the best simple rule</span><span class="pill"><b>4</b> pre-registered tests (3 passed, 1 didn't)</span></div>
         <p class="stackline">Python · LightGBM · survival analysis · GitHub Actions · solo project</p>
-        <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/bus-factor/" target="_blank" rel="noopener">Open the site ↗</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/bus-factor/blob/main/docs/case_study.md" target="_blank" rel="noopener">Case study</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/bus-factor" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/bus-factor/" target="_blank" rel="noopener">Open the site ↗</a><a class="btn line-btn sm" href="./projects/bus-factor.html">Case study</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/bus-factor" target="_blank" rel="noopener">Code</a></div>
       </article>
 
       <article class="proj">
@@ -328,7 +328,7 @@ h2 em{font-style:italic;color:var(--accent)}
         <p>Airline crew schedules that hold up when flights run late. A model predicts which crew connections will break, an OR-Tools set-partitioning optimizer plans around that risk, and every plan is judged by re-flying real days of American Airlines operations at Charlotte with their actual delays.</p>
         <div class="pills"><span class="pill"><b>−47%</b> crew-caused delay for <b>+3.9</b> crews/day, 62 summer test days</span><span class="pill">Real flights &amp; delays, synthetic crews</span></div>
         <p class="stackline">Python · LightGBM · OR-Tools · DuckDB · Streamlit</p>
-        <div class="links"><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/robust-crew" target="_blank" rel="noopener">Code &amp; results</a></div>
+        <div class="links"><a class="btn line-btn sm" href="./projects/robust-crew.html">Case study</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/robust-crew" target="_blank" rel="noopener">Code &amp; results</a></div>
       </article>
 
       <article class="proj">
@@ -345,7 +345,7 @@ h2 em{font-style:italic;color:var(--accent)}
         <p>Scores rising topics across TikTok, YouTube, Google Trends and Wikipedia early enough for creators to act, then writes brand-safety checks and video briefs with a local LLM.</p>
         <div class="pills"><span class="pill"><b>75.6%</b> vs <b>54.4%</b> baseline, top-20 precision</span><span class="pill">Won <b>40 of 41</b> backtest days</span></div>
         <p class="stackline">Python · logistic regression · embeddings · Ollama · FastAPI</p>
-        <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/trendcatcher/" target="_blank" rel="noopener">Open live demo ↗</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/trendcatcher" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/trendcatcher/" target="_blank" rel="noopener">Open live demo ↗</a><a class="btn line-btn sm" href="./projects/trendcatcher.html">Case study</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/trendcatcher" target="_blank" rel="noopener">Code</a></div>
       </article>
 
       <article class="proj vice-project" id="vice-observatory">
@@ -363,7 +363,7 @@ h2 em{font-style:italic;color:var(--accent)}
         <p>Question answering over SEC 10-K filings with inline citations and a labeled evaluation harness. The live demo runs the retrieval in your browser over 3,340 passages.</p>
         <div class="pills"><span class="pill"><b>91%</b> right section in top 5</span><span class="pill"><b>82%</b> answers faithful</span></div>
         <p class="stackline">ChromaDB · Gemini · FastAPI</p>
-        <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/secrag/" target="_blank" rel="noopener">Try the search ↗</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/secrag" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/secrag/" target="_blank" rel="noopener">Try the search ↗</a><a class="btn line-btn sm" href="./projects/secrag.html">Case study</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/secrag" target="_blank" rel="noopener">Code</a></div>
       </article>
 
       <article class="proj">
@@ -372,7 +372,7 @@ h2 em{font-style:italic;color:var(--accent)}
         <p>Turns Virginia data-center air permits into source-linked, point-in-time records of every generator, checked against each permit's own counts and linked to the company behind the site.</p>
         <div class="pills"><span class="pill"><b>5,370</b> generators, <b>11.8 GW</b></span><span class="pill"><b>100%</b> of found rows correct, 3rd held-out round</span></div>
         <p class="stackline">Python · LLM extraction · entity resolution</p>
-        <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/permit-pipeline/" target="_blank" rel="noopener">Browse every generator ↗</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/permit-pipeline" target="_blank" rel="noopener">Code</a></div>
+        <div class="links"><a class="btn primary sm" href="https://anoopibrampur.github.io/permit-pipeline/" target="_blank" rel="noopener">Browse every generator ↗</a><a class="btn line-btn sm" href="./projects/permit-pipeline.html">Case study</a><a class="btn line-btn sm" href="https://github.com/AnoopIbrampur/permit-pipeline" target="_blank" rel="noopener">Code</a></div>
       </article>
 
       <article class="proj">

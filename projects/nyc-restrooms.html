@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="NYC Restroom Deserts: walking time from every subway entrance to the nearest free, open restroom, hour by hour, under a pre-registered analysis. A project by Anoop Ibrampur.">
+  <title>NYC Restroom Deserts — Anoop Ibrampur</title>
+  <link rel="stylesheet" href="../assets/project.css">
+</head>
+<body>
+<a class="skip" href="#project">Skip to case study</a>
+<nav aria-label="Project navigation"><div class="wrap"><a class="brand" href="../index.html">Anoop Ibrampur</a><a href="../index.html#work">All projects ↗</a></div></nav>
+<main id="project" class="wrap">
+<header class="hero">
+    <p class="kicker">Geospatial / Open data / 2026</p>
+    <h1>NYC Restroom Deserts</h1>
+    <p class="lead">Where in New York can you use a bathroom, right now?</p>
+    <p class="intro">I merged 15 open data sources into one map of where New Yorkers can find a restroom, then measured walking time from every subway station to the nearest free restroom open at each hour of the day, under an analysis plan published before any result existed.</p>
+    <div class="links"><a class="btn primary" href="https://anoopibrampur.github.io/nyc-restrooms/" target="_blank" rel="noopener">Open the map ↗</a><a class="btn" href="https://anoopibrampur.github.io/nyc-restrooms/worker/" target="_blank" rel="noopener">Delivery-worker page ↗</a><a class="btn" href="https://github.com/AnoopIbrampur/nyc-restrooms" target="_blank" rel="noopener">Source code</a></div>
+    <p class="credit">Solo project · Open data only · Nightly data refresh</p>
+  </header>
+
+  <section aria-labelledby="question"><p class="kicker">The question</p><h2 id="question">Access depends on the hour.</h2><p>A restroom on a map isn't much use if it's locked. The project asks how far a subway rider has to walk to reach a free public restroom that is actually open, and how that changes from morning to night, weighted by how many people enter each station.</p></section>
+
+  <section aria-labelledby="system"><p class="kicker">How it's built</p><h2 id="system">Five phases, each with its own report.</h2>
+    <ol class="architecture" aria-label="Project phases">
+      <li><span class="step">01 / Data layer</span><h3>80,656 places</h3><p>15 verified sources merged, with per-source restroom evidence and parsed summer and winter hours. Cross-source matching audited at 98% precision.</p></li>
+      <li><span class="step">02 / Deserts</span><h3>Pre-registered analysis</h3><p>Walking times over an OpenStreetMap graph from every station, by hour, weighted by weekday subway entries.</p></li>
+      <li><span class="step">03 / Likelihood</span><h3>Built, not yet tested</h3><p>A model of how likely each place lets you use its restroom. Predictions are frozen for a 200-place hand audit that hasn't happened, so the site ships the simple baseline.</p></li>
+      <li><span class="step">04 / Workers</span><h3>Know your rights</h3><p>A page on NYC delivery workers' new right to a restroom at pickup, with public restrooms open now.</p></li>
+    </ol>
+    <div class="operations"><h3>Refreshed every night</h3><p>A nightly job refreshes the app data, and a weekly GitHub Action re-checks that every source still resolves with the expected fields. A dataset only goes in after that live check passes.</p></div>
+  </section>
+
+  <section aria-labelledby="results"><p class="kicker">Findings</p><h2 id="results">Late night is when the city runs dry.</h2>
+    <div class="stats"><div><strong>85.3%</strong><span>Of entries at 11 pm with no open restroom within 10 min</span></div><div><strong>14.1%</strong><span>The same share at 9 am</span></div><div><strong>27</strong><span>Restrooms open at 11 pm on a Wednesday</span></div><div><strong>65 of 425</strong><span>Stations with none within 10 min at any hour</span></div></div>
+    <div class="table-wrap"><table class="results">
+      <thead><tr><th>Borough (summer)</th><th>9 am</th><th>6 pm</th><th>11 pm</th></tr></thead>
+      <tbody>
+        <tr><td>Manhattan</td><td>6.4%</td><td>9.9%</td><td>79.4%</td></tr>
+        <tr><td>Bronx</td><td>14.5%</td><td>58.8%</td><td>95.1%</td></tr>
+        <tr><td>Brooklyn</td><td>20.2%</td><td>63.2%</td><td>98.8%</td></tr>
+        <tr><td>Queens</td><td>24.2%</td><td>62.6%</td><td>100.0%</td></tr>
+      </tbody>
+    </table></div>
+    <p>Share of weekday subway entries more than a 10-minute walk from an open restroom, reading park restroom hours as closing at 4 pm. Across the system, about 29% of weekday entries happen while stranded.</p>
+  </section>
+
+  <section aria-labelledby="limits"><p class="kicker">Honest limits</p><h2 id="limits">The data the city doesn't publish.</h2><dl class="decisions">
+    <div><dt>One ambiguous line changes the evening number</dt><dd>613 of 1,100 official restrooms list their hours as "8am-4pm, Open later seasonally". Whether "later" means dusk moves the summer 6 pm figure from 25.4% to 7.5%. It has no effect at 9 am or 11 pm.</dd></div>
+    <div><dt>542 public toilets have no hours at all</dt><dd>If every one were open all night, the 11 pm figure would be 19.2%, the pre-registered upper bound on access. An exploratory estimate, added after seeing that result and labelled as such, drops likely duplicates and lands near 56%. The honest reading is somewhere between about 56% and 85%.</dd></div>
+    <div><dt>The model ships untested, so it doesn't ship</dt><dd>The restroom-likelihood model waits on its hand audit. Until then the site uses the category baseline instead of an unproven model.</dd></div>
+  </dl></section>
+
+  <section aria-labelledby="stack"><p class="kicker">Stack</p><h2 id="stack">Open data in, a map out.</h2><p>Python · uv · OpenStreetMap walking graph · NYC Open Data · NY State Open Data · GitHub Actions · GitHub Pages</p>
+    <div class="links"><a class="btn primary" href="https://anoopibrampur.github.io/nyc-restrooms/" target="_blank" rel="noopener">Open the map ↗</a><a class="btn" href="https://github.com/AnoopIbrampur/nyc-restrooms/blob/main/docs/phase2_findings.md" target="_blank" rel="noopener">Full findings</a><a class="btn" href="https://github.com/AnoopIbrampur/nyc-restrooms/blob/main/docs/phase2_prereg.md" target="_blank" rel="noopener">Pre-registration</a><a class="btn" href="../index.html#work">Back to selected work</a></div>
+  </section>
+</main>
+<footer class="wrap"><p>A project by <a href="../index.html">Anoop Ibrampur</a>. Open data from NYC Open Data, NY State Open Data, OpenStreetMap and Refuge Restrooms.</p></footer>
+</body></html>

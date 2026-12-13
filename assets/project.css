@@ -4,3 +4,12 @@
 @media(max-width:800px){.architecture{grid-template-columns:1fr;gap:28px}.architecture li:not(:last-child)::after{content:'↓';right:calc(50% - 5px);top:auto;bottom:-27px}.architecture li{padding:22px}.decisions>div{grid-template-columns:1fr;gap:10px}}
 @media(max-width:540px){.hero{padding-top:48px}.intro{font-size:17px}.lead{font-size:24px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.wrap{padding-inline:22px}section{padding-top:60px}.operations{padding:22px}nav a{font-size:11px}.btn{font-size:14px;padding:10px 15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.table-wrap{overflow-x:auto;margin:28px 0;border-block:1px solid var(--hair)}
+.results{width:100%;min-width:560px;border-collapse:collapse;font-size:15px}
+.results th,.results td{text-align:left;padding:13px 12px 13px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+.results tr:last-child td{border-bottom:0}
+.results th{font:500 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.results td{color:var(--muted)}.results td:first-child,.results .best td{color:var(--fg)}
+.results .best td{font-weight:600}
+.points{margin:0 0 20px;padding-left:20px}.points li{margin-bottom:12px;max-width:76ch;line-height:1.7}
+.points strong{color:var(--fg)}
