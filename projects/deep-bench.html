@@ -28,7 +28,7 @@
   <figure class="preview"><a href="https://anoopibrampur.github.io/deep-bench/squads/" target="_blank" rel="noopener" aria-label="Open Squads"><img src="../assets/projects/deep-bench-squads.jpg" width="1440" height="900" alt="A Squads game in progress, with four of sixteen players selected." loading="lazy"></a><figcaption>Squads mid-game: four players picked, four mistakes left.</figcaption></figure>
 
   <section aria-labelledby="games"><p class="kicker">The games</p><h2 id="games">Eight formats, one daily slate.</h2><dl class="decisions">
-    <div><dt>Deep Cuts</dt><dd>Name a player who fits the prompt before a 24-second shot clock runs out. The more obscure the player, the more points.</dd></div>
+    <div><dt>Deep Cuts</dt><dd>Name a player who fits the prompt before a 24-second shot clock runs out. The more obscure the player, the more points. Prompts come from a pool of 972, from stat lines to “Was a teammate of Zion Williamson.”</dd></div>
     <div><dt>Scouting Report</dt><dd>Guess the mystery player in 8 tries, with a clue table after each guess.</dd></div>
     <div><dt>Crossover</dt><dd>A 3×3 grid of teams and feats, where each square needs a player who fits both.</dd></div>
     <div><dt>Squads</dt><dd>Sort 16 players into 4 hidden groups before you make 4 mistakes.</dd></div>
@@ -42,14 +42,23 @@
     <ol class="architecture" aria-label="Four-stage build">
       <li><span class="step">01 / Collect</span><h3>Python data pipeline</h3><p>Pulls NBA career and season stats, and refreshes the data automatically every night.</p></li>
       <li><span class="step">02 / Generate</span><h3>Daily puzzles</h3><p>Builds each day's puzzles ahead of time, so everyone gets the same slate and new games appear at local midnight.</p></li>
-      <li><span class="step">03 / Score</span><h3>Fame and obscurity</h3><p>Scores answers by how famous or obscure each player is, which powers games like Deep Cuts and One of One.</p></li>
-      <li><span class="step">04 / Ship</span><h3>Tested static site</h3><p>Plain JavaScript with no framework or build step, hosted on GitHub Pages. GitHub Actions runs 222 automated tests and deploys on every push.</p></li>
+      <li><span class="step">03 / Score</span><h3>Fame and obscurity</h3><p>Ranks every player by how often people look him up on Wikipedia, nudged by his career. That ranking decides the points in Deep Cuts, Crossover and One of One.</p></li>
+      <li><span class="step">04 / Ship</span><h3>Tested static site</h3><p>Plain JavaScript with no framework or build step, hosted on GitHub Pages. GitHub Actions runs 284 automated tests and deploys on every push.</p></li>
     </ol>
     <div class="operations"><h3>Phone first, with a real laptop layout</h3><p>The site is designed for phones first, with a separate laptop layout where every game fits on one screen. The arcade look comes from a pixel-art jumbotron that animates when you answer, plus pixel-art icons and a scoreboard font.</p></div>
   </section>
 
+  <section aria-labelledby="fame"><p class="kicker">Measuring fame</p><h2 id="fame">Who people know today, not who had the longest career.</h2>
+    <p>The first version measured fame from career totals: games, points, minutes and awards. Playing it showed the problem. A rookie like Jared McCain ranked 2,378th of about 5,200 players, behind Hall of Famer George Gervin at 51st, even though McCain is looked up on Wikipedia nearly twice as often today (about 600 views a day to 340). So naming a well-known current player scored like naming a deep cut.</p>
+    <p>Fame is now led by typical daily Wikipedia views, with career as a smaller nudge, and spread over the same 0–1 scale as before, so every game's cutoffs keep their meaning. McCain now ranks 267th and Gervin 298th, Victor Wembanyama moved from 549th to 11th, and LeBron James and Michael Jordan still lead. Wikidata links each NBA player ID to its article, so there is no name matching, and the views refresh weekly in the nightly job. The tradeoff is deliberate: old-era stars now earn more points, because fewer people would think of them.</p>
+    <dl class="decisions">
+      <div><dt>More variety</dt><dd>The same Deep Cuts prompts also kept coming back. The stat pool was only about 30 prompts, filling two slots a day, so each one returned every two weeks. I added 326 prompts (season and career marks, award combos, debut decades, team records, and teammates of the 76 best-known players) and gave teammates their own daily slot. Stat prompts now repeat about every five weeks instead of two.</dd></div>
+      <div><dt>Nothing published moves</dt><dd>Re-dealing the schedule only touches days after tomorrow, so the archive, the 30 practice puzzles and any puzzle already live somewhere in the world stay exactly as played. The other games' published days were checked to be unchanged.</dd></div>
+    </dl>
+  </section>
+
   <section aria-labelledby="results"><p class="kicker">At a glance</p><h2 id="results">Small runtime, a lot of games.</h2>
-    <div class="stats"><div><strong>8</strong><span>Daily games</span></div><div><strong>222</strong><span>Automated tests</span></div><div><strong>0</strong><span>Frameworks</span></div><div><strong>Nightly</strong><span>Data refresh</span></div></div>
+    <div class="stats"><div><strong>8</strong><span>Daily games</span></div><div><strong>284</strong><span>Automated tests</span></div><div><strong>0</strong><span>Frameworks</span></div><div><strong>Nightly</strong><span>Data refresh</span></div></div>
   </section>
 
   <section aria-labelledby="stack"><p class="kicker">Stack</p><h2 id="stack">Python in, plain JavaScript out.</h2><p>Python · JavaScript · HTML/CSS · GitHub Actions · GitHub Pages</p><div class="links"><a class="btn primary" href="https://anoopibrampur.github.io/deep-bench/" target="_blank" rel="noopener">Play today's games ↗</a><a class="btn" href="../index.html#work">Back to selected work</a></div></section>
