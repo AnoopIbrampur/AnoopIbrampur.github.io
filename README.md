@@ -12,7 +12,7 @@ I build data pipelines and models that hold up once real data and real users sho
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-anoop--ibrampur-0a66c2?style=for-the-badge)](https://www.linkedin.com/in/anoop-ibrampur)
 [![Email](https://img.shields.io/badge/Email-anoopibrampur%40gmail.com-1d1d1f?style=for-the-badge)](mailto:anoopibrampur@gmail.com)
 
-<a href="https://anoopibrampur.github.io/"><img src="assets/readme-preview.jpg" alt="The portfolio homepage" width="860"></a>
+<a href="https://anoopibrampur.github.io/"><img src="assets/readme-preview.jpg" alt="Project cards on the portfolio homepage: Deep Bench, Internet Bus Factor and robust-crew" width="860"></a>
 
 </div>
 
