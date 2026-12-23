@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Unsheet: turns Excel screen recordings into reusable, inspectable workflows with local vision models and a deterministic Python engine, measured on a 150-workflow synthetic benchmark. A project by Anoop Ibrampur.">
+  <title>Unsheet — Anoop Ibrampur</title>
+  <link rel="stylesheet" href="../assets/project.css">
+</head>
+<body>
+<a class="skip" href="#project">Skip to case study</a>
+<nav aria-label="Project navigation"><div class="wrap"><a class="brand" href="../index.html">Anoop Ibrampur</a><a href="../index.html#work">All projects ↗</a></div></nav>
+<main id="project" class="wrap">
+<header class="hero">
+    <p class="kicker">Applied AI / Spreadsheet automation / 2026</p>
+    <h1>Unsheet</h1>
+    <p class="lead">From a screen recording to a workflow you can rerun.</p>
+    <p class="intro">Unsheet watches a recording of someone working in Excel and turns what they did into steps you can inspect and run on another spreadsheet. Local vision models read the formulas, filters and visible VBA on screen; a Python engine then performs the supported actions itself, so nothing is executed straight from what a model guessed.</p>
+    <p class="credit">Solo project · Runs locally, no paid inference API · Repository is private</p>
+  </header>
+
+  <section aria-labelledby="question"><p class="kicker">The problem</p><h2 id="question">The same spreadsheet task, file after file.</h2><p>People repeat the same spreadsheet operations across different files: fill the gaps, look up a value, filter, pivot. Automating that usually means writing a script, recording a macro or configuring a workflow tool by hand.</p><p>I wanted to find out whether a recording of someone doing the task once could become the automation, and how to tell when the recording had been read wrong.</p></section>
+
+  <section aria-labelledby="system"><p class="kicker">How it works</p><h2 id="system">Interpret first, then execute.</h2>
+    <p class="phase">Interpret · probabilistic</p>
+    <ol class="architecture" aria-label="Interpretation stages">
+      <li><span class="step">01 / Record</span><h3>Screen recording</h3><p>A recording of the task in Excel is the only input.</p></li>
+      <li><span class="step">02 / Sample</span><h3>Adaptive frames</h3><p>Frames are sampled in the browser, with extra frames taken where the first pass missed a scroll position.</p></li>
+      <li><span class="step">03 / Read</span><h3>Local recognition</h3><p>Apple Vision reads the text on screen; Qwen 3.5 9B interprets what each visible step is doing.</p></li>
+      <li><span class="step">04 / Extract</span><h3>Structured actions</h3><p>Formulas, filters, pivots and supported VBA become typed actions with their parameters.</p></li>
+    </ol>
+    <p class="phase">Execute · deterministic</p>
+    <ol class="architecture three" aria-label="Execution stages">
+      <li><span class="step">05 / Validate</span><h3>Workflow checks</h3><p>Each action is checked against the evidence. Ambiguous or conflicting ones stop for a person to confirm.</p></li>
+      <li><span class="step">06 / Run</span><h3>Python engine</h3><p>Validated operations transform the new spreadsheet. No VBA is executed.</p></li>
+      <li><span class="step">07 / Compare</span><h3>Expected output</h3><p>Results are compared with an expected output, so a wrong reading shows up as a wrong result.</p></li>
+    </ol>
+    <div class="operations"><h3>Why the split</h3><p>A vision model is good at saying what's on screen and bad at being exactly right every time. So the model only interprets the visible evidence, and the spreadsheet changes come from a fixed set of tested operations. A misread can still happen, but it turns into a step you can inspect and reject, not a silent edit to your file.</p></div>
+  </section>
+
+  <section aria-labelledby="arch"><p class="kicker">Technical architecture</p><h2 id="arch">Local by design.</h2><dl class="decisions">
+    <div><dt>Execution engine</dt><dd>Python, with SQLite for persistence.</dd></div>
+    <div><dt>Front end</dt><dd>JavaScript, including browser-based video sampling.</dd></div>
+    <div><dt>Text recognition</dt><dd>A Swift bridge to Apple Vision for local text recognition.</dd></div>
+    <div><dt>Visual interpretation</dt><dd>Qwen 3.5 9B through Ollama, on the same machine.</dd></div>
+    <div><dt>Packaging and CI</dt><dd>Docker, with GitHub Actions running the test suite. No paid inference API is needed to run it locally, so the cost of a run is predictable.</dd></div>
+  </dl></section>
+
+  <section aria-labelledby="hard"><p class="kicker">Engineering challenges</p><h2 id="hard">Where reading the screen goes wrong.</h2><dl class="decisions">
+    <div><dt>OCR errors in the details that matter</dt><dd>In formulas, cell references and lookup parameters, a one-character misread changes the result without looking wrong, so these were a main focus of the reader's fixes.</dd></div>
+    <div><dt>Controls that are only partly visible</dt><dd>Dialogs and menus are often cut off or covered, so the reader has to work from partial views of spreadsheet controls.</dd></div>
+    <div><dt>VBA that scrolls past the screen</dt><dd>Long procedures are rebuilt by stitching overlapping editor frames. When the first scan skips a scroll position, intermediate frames are sampled to fill the gap.</dd></div>
+    <div><dt>Lookups and pivots</dt><dd>Exact and approximate XLOOKUP, VLOOKUP and INDEX/MATCH, and pivot calculations including running totals, percentages and differences.</dd></div>
+    <div><dt>Translating VBA without running it</dt><dd>Supported loops, conditional assignments, range aliases and filters are translated into engine operations. The VBA itself is never executed.</dd></div>
+    <div><dt>Correction memory, with a brake</dt><dd>Corrections a person has approved are suggested again on compatible inputs. When the evidence conflicts, the suggestion is blocked instead of applied.</dd></div>
+  </dl></section>
+
+  <section aria-labelledby="results"><p class="kicker">Evaluation</p><h2 id="results">A right answer can hide a wrong step.</h2>
+    <p>I built a benchmark of 150 synthetic six-second recordings across accounting, inventory, sales, payroll, operations and finance. Each workflow has three operations, and the expected outputs were calculated independently with a separate Python implementation.</p>
+    <div class="table-wrap"><table class="results">
+      <thead><tr><th>Layout set</th><th>Stage</th><th>Correct outputs</th></tr></thead>
+      <tbody>
+        <tr><td>Standard layouts</td><td>Initial</td><td>62 / 108</td></tr>
+        <tr class="best"><td>Standard layouts</td><td>After fixes</td><td>108 / 108</td></tr>
+        <tr><td>Dark side-panel layouts</td><td>First exposure</td><td>0 / 42</td></tr>
+        <tr class="best"><td>Dark side-panel layouts</td><td>After fixes</td><td>42 / 42</td></tr>
+      </tbody>
+    </table></div>
+    <div class="stats"><div><strong>53</strong><span>Missed fill-missing steps in the original reader</span></div><div><strong>7</strong><span>Of those still gave the expected final output</span></div><div><strong>297 ms</strong><span>Median processing, standard set</span></div><div><strong>582 ms</strong><span>Median processing, side-panel set</span></div></div>
+    <ul class="points">
+      <li><strong>Checking only the final output would have hidden errors.</strong> The original reader missed a fill-missing operation in 53 cases, and 7 of those still produced the expected result because a later operation masked the mistake. The benchmark scores the actions as well as the output.</li>
+      <li><strong>The side-panel failure had one cause.</strong> Worksheet numbers lined up with side-panel headings made the initial reader reject all 42 challenging layouts. Separating worksheet content from aligned controls fixed that failure.</li>
+      <li><strong>Timings are for local processing only.</strong> They use a warm Apple Vision helper and exclude application startup, media generation and human review.</li>
+      <li><strong>170 automated tests pass.</strong></li>
+    </ul>
+    <div class="operations"><h3>What these numbers do and don't show</h3><p>These are controlled synthetic regression cases. The challenging set was used for debugging after its first run, so the after-fix results show the fixes work on these cases. They don't establish how well Unsheet generalizes to independent real-world recordings, and they are not a real-world accuracy figure.</p></div>
+  </section>
+
+  <section aria-labelledby="limits"><p class="kicker">Limitations</p><h2 id="limits">What it can't do yet.</h2><dl class="decisions">
+    <div><dt>Unproven on real recordings</dt><dd>Accuracy on independent real-world recordings hasn't been measured yet.</dd></div>
+    <div><dt>Limited VBA</dt><dd>Arbitrary VBA programs, nested loops and hidden operations are unsupported.</dd></div>
+    <div><dt>Plausible misreads</dt><dd>OCR can still misread an expression into another valid-looking one.</dd></div>
+    <div><dt>People in the loop</dt><dd>Some operations need human confirmation before they run.</dd></div>
+    <div><dt>Memory, not training</dt><dd>Correction memory is browser-local and opt-in. It doesn't retrain any model weights.</dd></div>
+    <div><dt>Local, and Mac for now</dt><dd>It's designed for local use, and the Apple Vision step requires macOS.</dd></div>
+  </dl></section>
+
+  <section aria-labelledby="learned"><p class="kicker">What I learned</p><h2 id="learned">Lessons I'd reuse.</h2>
+    <ul class="points">
+      <li><strong>Keep interpretation and execution apart.</strong> Let the model say what it saw, and let tested code decide what happens to the data.</li>
+      <li><strong>Measure the steps, not just the answer.</strong> Seven of the reader's misses were invisible to an output-only check.</li>
+      <li><strong>Show uncertainty in the interface.</strong> An ambiguous step is better as a question to the user than as a confident guess.</li>
+      <li><strong>Local-first keeps costs predictable.</strong> Running on-device means a run costs the same every time, with no per-request bill.</li>
+      <li><strong>Synthetic benchmarks have limits.</strong> They are good for finding and fixing failures, and they can't stand in for recordings nobody designed.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="next"><p class="kicker">Next</p><h2 id="next">What's next.</h2><p>An independent evaluation on real-world recordings, broader coverage of spreadsheet operations, and better recovery when a recording is incomplete.</p><p>Python · JavaScript · Swift · Apple Vision · Qwen 3.5 9B · Ollama · SQLite · Docker · GitHub Actions</p>
+    <div class="links"><a class="btn primary" href="../index.html#work">Back to selected work</a></div>
+  </section>
+</main>
+<footer class="wrap"><p>A project by <a href="../index.html">Anoop Ibrampur</a>. Benchmark results are from controlled synthetic recordings, not independent real-world use.</p></footer>
+</body></html>

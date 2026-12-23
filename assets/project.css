@@ -17,3 +17,6 @@
 .gallery figure{margin:0}.gallery img{display:block;width:100%;height:auto;border-radius:16px;background:#101519}
 .gallery figcaption{padding-top:10px}
 @media (max-width:640px){.gallery{grid-template-columns:1fr}.gallery .phone{max-width:300px}}
+.architecture.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.phase{margin:36px 0 -14px;font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:800px){.architecture.three{grid-template-columns:1fr}}
